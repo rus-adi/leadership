@@ -1,0 +1,3060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empathy Leadership Platform — Test HTML</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --surface:#ffffff;
+      --surface-2:#f8fbff;
+      --border:#dbe5f0;
+      --ink:#16324f;
+      --muted:#5f7388;
+      --blue:#2457d6;
+      --blue-2:#dfe9ff;
+      --green:#1f8f62;
+      --green-2:#dcf5ea;
+      --amber:#b36a00;
+      --amber-2:#fff1d6;
+      --red:#be3341;
+      --red-2:#ffe2e5;
+      --shadow:0 12px 32px rgba(26, 52, 102, 0.08);
+      --radius:20px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(36,87,214,.08), transparent 30%),
+        radial-gradient(circle at top right, rgba(36,87,214,.06), transparent 26%),
+        var(--bg);
+      color:var(--ink);
+    }
+    .app{
+      display:grid;
+      grid-template-columns: 280px 1fr;
+      min-height:100vh;
+    }
+    .sidebar{
+      background:rgba(255,255,255,.82);
+      backdrop-filter: blur(10px);
+      border-right:1px solid var(--border);
+      padding:24px 18px 18px;
+      position:sticky;
+      top:0;
+      height:100vh;
+      overflow:auto;
+    }
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      margin-bottom:20px;
+      padding:10px;
+      border-radius:18px;
+      background:linear-gradient(135deg,#fff,#f4f8ff);
+      border:1px solid var(--border);
+      box-shadow:var(--shadow);
+    }
+    .brand-mark{
+      width:48px;height:48px;border-radius:14px;
+      display:grid;place-items:center;
+      font-weight:800;
+      letter-spacing:.02em;
+      color:white;
+      background:linear-gradient(135deg,#2d61e6,#183fb8);
+    }
+    .brand h2{
+      font-size:16px;
+      margin:0;
+    }
+    .brand p{
+      margin:2px 0 0;
+      font-size:12px;
+      color:var(--muted);
+    }
+    .nav{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      margin-bottom:18px;
+    }
+    .nav button{
+      width:100%;
+      text-align:left;
+      border:1px solid transparent;
+      background:transparent;
+      color:var(--ink);
+      padding:12px 14px;
+      border-radius:14px;
+      cursor:pointer;
+      font-size:14px;
+      font-weight:600;
+      transition:.2s ease;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .nav button:hover{
+      background:#eef4ff;
+      border-color:#d6e3ff;
+    }
+    .nav button.active{
+      background:linear-gradient(135deg,#edf3ff,#f8fbff);
+      border-color:#cfe0ff;
+      color:#163a96;
+      box-shadow:0 8px 20px rgba(36,87,214,.08);
+    }
+    .nav button .mini{
+      font-size:11px;
+      padding:3px 8px;
+      border-radius:999px;
+      background:#f1f4fa;
+      color:var(--muted);
+      font-weight:700;
+    }
+    .mode-card,.note-card{
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:16px;
+      box-shadow:var(--shadow);
+      margin-top:14px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:7px 12px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:12px;
+      letter-spacing:.02em;
+    }
+    .badge.basic{background:#eef3f9;color:#42576b}
+    .badge.prompt{background:var(--amber-2);color:var(--amber)}
+    .badge.premium{background:var(--blue-2);color:#1e4ad1}
+    .badge.good{background:var(--green-2);color:var(--green)}
+    .badge.warn{background:var(--amber-2);color:var(--amber)}
+    .badge.risk{background:var(--red-2);color:var(--red)}
+
+    .sidebar p.small,
+    .note-card p{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.45;
+      margin:8px 0 0;
+    }
+
+    .main{
+      padding:24px 24px 32px;
+      overflow:auto;
+    }
+    .topbar{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:16px;
+    }
+    .topbar h1{
+      margin:0;
+      font-size:28px;
+      line-height:1.1;
+      letter-spacing:-.02em;
+    }
+    .topbar p{
+      margin:8px 0 0;
+      color:var(--muted);
+    }
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    button, .btn, select, input, textarea{
+      font:inherit;
+    }
+    .btn{
+      border:1px solid var(--border);
+      background:var(--surface);
+      color:var(--ink);
+      padding:11px 14px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:700;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      transition:.18s ease;
+      box-shadow:none;
+    }
+    .btn:hover{transform:translateY(-1px); box-shadow:0 10px 22px rgba(36,87,214,.08)}
+    .btn.primary{
+      background:linear-gradient(135deg,#2f64ea,#2253d4);
+      color:white;
+      border-color:#2b58d8;
+    }
+    .btn.secondary{
+      background:#eef4ff;
+      color:#1c45c7;
+      border-color:#d2e0ff;
+    }
+    .btn.ghost{
+      background:transparent;
+      color:var(--muted);
+    }
+    .btn.warn{
+      background:var(--amber-2);
+      color:var(--amber);
+      border-color:#f3d499;
+    }
+    .btn.premium{
+      background:#f4f7ff;
+      color:#204ccc;
+      border-color:#d9e4ff;
+    }
+    .btn:disabled, .btn.disabled{
+      opacity:.48;
+      cursor:not-allowed;
+      transform:none;
+      box-shadow:none;
+    }
+
+    .banner{
+      border:1px solid var(--border);
+      background:linear-gradient(135deg,#ffffff,#f8fbff);
+      border-radius:18px;
+      padding:16px 18px;
+      box-shadow:var(--shadow);
+      margin-bottom:18px;
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+    .banner strong{display:block; margin-bottom:4px}
+    .banner p{margin:0;color:var(--muted)}
+    .views section{display:none}
+    .views section.active{display:block; animation:fade .18s ease}
+    @keyframes fade{
+      from{opacity:.5; transform:translateY(4px)}
+      to{opacity:1; transform:none}
+    }
+
+    .grid{
+      display:grid;
+      gap:18px;
+    }
+    .grid.cols-2{grid-template-columns: 1.1fr .9fr;}
+    .grid.cols-3{grid-template-columns: repeat(3,1fr);}
+    .grid.cols-4{grid-template-columns: repeat(4,1fr);}
+    .card{
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--shadow);
+    }
+    .card h3{
+      margin:0 0 8px;
+      font-size:17px;
+      letter-spacing:-.01em;
+    }
+    .card p.sub{
+      margin:0 0 16px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .stat{
+      padding:16px;
+      border-radius:16px;
+      background:linear-gradient(180deg,#fff,#f8fbff);
+      border:1px solid var(--border);
+    }
+    .stat .value{
+      font-size:30px;
+      font-weight:800;
+      line-height:1;
+      letter-spacing:-.03em;
+      margin-bottom:8px;
+    }
+    .stat .label{
+      color:var(--muted);
+      font-weight:600;
+      font-size:13px;
+    }
+    .list{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      margin-top:12px;
+    }
+    .item{
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:14px;
+      background:linear-gradient(180deg,#fff,#fbfdff);
+    }
+    .item h4{
+      margin:0 0 6px;
+      font-size:15px;
+    }
+    .item p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.45;
+      font-size:14px;
+    }
+    .item .meta{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin:10px 0 0;
+    }
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      margin-bottom:14px;
+    }
+    label{
+      font-weight:700;
+      font-size:13px;
+      color:#27415d;
+    }
+    input[type="text"], input[type="number"], input[type="date"], input[type="password"], select, textarea{
+      width:100%;
+      padding:12px 13px;
+      background:#fbfdff;
+      border:1px solid var(--border);
+      border-radius:14px;
+      color:var(--ink);
+      outline:none;
+      transition:.15s ease;
+    }
+    textarea{min-height:120px; resize:vertical}
+    input:focus, select:focus, textarea:focus{
+      border-color:#8eaef7;
+      box-shadow:0 0 0 4px rgba(36,87,214,.10);
+      background:white;
+    }
+    .chip-row{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin:10px 0 0;
+    }
+    .chip{
+      border:1px solid #d4e0f6;
+      background:#f3f8ff;
+      color:#2c4c8e;
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:700;
+      cursor:pointer;
+    }
+    .chip:hover{background:#ebf2ff}
+    .split{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+    }
+    .muted{color:var(--muted)}
+    .tiny{font-size:12px}
+    .table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:14px;
+    }
+    .table th,.table td{
+      padding:11px 10px;
+      border-bottom:1px solid var(--border);
+      text-align:left;
+      vertical-align:top;
+    }
+    .table th{color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em}
+    .prompt-box, .result-box{
+      white-space:pre-wrap;
+      background:#f9fbff;
+      border:1px dashed #cfdcf3;
+      border-radius:16px;
+      padding:14px;
+      line-height:1.5;
+      font-size:14px;
+      color:#233d5b;
+      min-height:74px;
+    }
+    .result-box strong.section{
+      display:block;
+      margin-top:10px;
+      margin-bottom:4px;
+    }
+    .inline-actions{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+    .toolbar{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      margin:10px 0 0;
+    }
+    .toolbar .left, .toolbar .right{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .helper{
+      font-size:13px;
+      color:var(--muted);
+      margin-top:4px;
+    }
+    .quick-grid{
+      display:grid;
+      gap:10px;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+    }
+    .quick-grid .btn{justify-content:center}
+    .section-title{
+      font-size:14px;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:#5f7286;
+      margin:0 0 12px;
+    }
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      font-size:12px;
+      font-weight:700;
+      padding:5px 9px;
+      border-radius:999px;
+      background:#eef4ff;
+      color:#35548c;
+    }
+    .empty{
+      padding:16px;
+      border:1px dashed var(--border);
+      background:#fbfdff;
+      border-radius:16px;
+      color:var(--muted);
+      text-align:center;
+      font-size:14px;
+    }
+    .toggle{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:12px 14px;
+      border:1px solid var(--border);
+      border-radius:16px;
+      background:#fbfdff;
+    }
+    .toggle input{width:18px;height:18px}
+    .premium-lock{
+      margin-top:10px;
+      padding:12px 14px;
+      border-radius:16px;
+      border:1px solid #dce5fa;
+      background:#f7f9ff;
+      color:#46619b;
+      font-size:13px;
+      line-height:1.45;
+    }
+    .footer-note{
+      margin-top:24px;
+      color:var(--muted);
+      font-size:12px;
+      text-align:center;
+    }
+    details{
+      border:1px solid var(--border);
+      background:#fcfdff;
+      border-radius:16px;
+      padding:12px 14px;
+    }
+    summary{
+      cursor:pointer;
+      font-weight:700;
+      color:#27415d;
+    }
+    .status-line{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-top:8px;
+    }
+    .danger-zone{
+      border:1px solid #f1c2c8;
+      background:#fff7f8;
+    }
+    .pill-group{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .pill{
+      padding:8px 12px;
+      border-radius:999px;
+      background:#eef3fb;
+      color:#47617c;
+      font-weight:700;
+      font-size:12px;
+    }
+    .view-head{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:18px;
+      margin-bottom:18px;
+      flex-wrap:wrap;
+    }
+    .view-head .intro{max-width:760px}
+    .view-head h2{
+      margin:0 0 8px;
+      font-size:22px;
+      letter-spacing:-.02em;
+    }
+    .view-head p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.5;
+    }
+
+    @media (max-width: 1100px){
+      .app{grid-template-columns: 1fr;}
+      .sidebar{
+        position:relative;
+        height:auto;
+        border-right:none;
+        border-bottom:1px solid var(--border);
+      }
+      .main{padding:18px}
+      .grid.cols-2,.grid.cols-3,.grid.cols-4{grid-template-columns:1fr}
+      .quick-grid{grid-template-columns:1fr}
+    }
+    @media (max-width: 720px){
+      .topbar{flex-direction:column}
+      .actions{width:100%}
+      .actions .btn{flex:1}
+      .split{flex-direction:column}
+      .banner{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">EL</div>
+        <div>
+          <h2>Empathy Leadership</h2>
+          <p>Standalone test HTML</p>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav"></nav>
+
+      <div class="mode-card">
+        <div id="modeBadge" class="badge basic">Basic mode</div>
+        <p class="small" id="modeSummary">Manual workflows are on. AI helpers are turned off.</p>
+      </div>
+
+      <div class="note-card">
+        <strong style="display:block; margin-bottom:6px;">How to use this demo</strong>
+        <p>Open each module, click the sample buttons, add a few items, and then change the AI mode in Settings to see what unlocks.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="pageSubtitle">A single-file preview of the leadership platform, with working forms, local storage, and AI feature gating.</p>
+        </div>
+        <div class="actions">
+          <button class="btn" id="resetViewDataBtn">Reset demo data</button>
+          <button class="btn secondary" id="exportBtn">Export data</button>
+          <label class="btn">
+            Import data
+            <input type="file" id="importFile" accept=".json" style="display:none">
+          </label>
+        </div>
+      </div>
+
+      <div class="banner">
+        <div>
+          <strong id="bannerTitle">You are in basic mode.</strong>
+          <p id="bannerText">All leadership workflows are usable. Premium AI buttons will stay locked until premium mode is turned on in Settings.</p>
+        </div>
+        <div class="pill-group" id="bannerPills"></div>
+      </div>
+
+      <div class="views">
+        <section id="view-dashboard" class="active">
+          <div class="view-head">
+            <div class="intro">
+              <h2>Leadership home</h2>
+              <p>Everything here is live in the browser. Nothing is sent anywhere. This is meant to help you test the look, navigation, and logic before using the full server version.</p>
+            </div>
+            <div class="quick-grid">
+              <button class="btn primary" data-jump="leadership">Open Leadership Desk</button>
+              <button class="btn" data-jump="settings">Open Settings</button>
+              <button class="btn" data-jump="parentcomms">Log parent issue</button>
+              <button class="btn" data-jump="incidents">Open incidents</button>
+            </div>
+          </div>
+
+          <div class="grid cols-4">
+            <div class="stat">
+              <div class="value" id="dashOpenIncidents">0</div>
+              <div class="label">Open incidents</div>
+            </div>
+            <div class="stat">
+              <div class="value" id="dashNewEnquiries">0</div>
+              <div class="label">Active enquiries</div>
+            </div>
+            <div class="stat">
+              <div class="value" id="dashAbsences">0</div>
+              <div class="label">Coverage items</div>
+            </div>
+            <div class="stat">
+              <div class="value" id="dashAttendanceFlags">0</div>
+              <div class="label">Attendance flags</div>
+            </div>
+          </div>
+
+          <div class="grid cols-3" style="margin-top:18px;">
+            <div class="card">
+              <h3>What leaders usually do first</h3>
+              <p class="sub">Use these starter actions if you are just testing.</p>
+              <div class="list">
+                <div class="item">
+                  <h4>1. Ask the Leadership Desk a real question</h4>
+                  <p>Try something like: “A parent says their child is being bullied. What should we do first?”</p>
+                </div>
+                <div class="item">
+                  <h4>2. Change AI mode in Settings</h4>
+                  <p>Switch between Basic, Prompt Only, and Premium to see how features unlock or gray out.</p>
+                </div>
+                <div class="item">
+                  <h4>3. Add sample records</h4>
+                  <p>Log a parent communication, incident, absence, or meeting note to test the other apps.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Recent Leadership Desk activity</h3>
+              <p class="sub">Latest searches and questions.</p>
+              <div class="list" id="dashboardRecentQueries"></div>
+            </div>
+
+            <div class="card">
+              <h3>Board snapshot</h3>
+              <p class="sub">Editable numbers from the Board Cockpit.</p>
+              <div class="list" id="dashboardBoardSummary"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-leadership">
+          <div class="view-head">
+            <div class="intro">
+              <h2>Leadership Desk</h2>
+              <p>Search the SOP library, get simple rule-based guidance, and optionally build a Gemini prompt or see the premium answer area.</p>
+            </div>
+            <div class="status-line">
+              <span class="tag">SOP search works without AI</span>
+              <span class="tag">Prompt helper available in Prompt mode</span>
+              <span class="tag">Premium answer is gated</span>
+            </div>
+          </div>
+
+          <div class="grid cols-2">
+            <div class="card">
+              <h3>Ask a leadership question</h3>
+              <p class="sub">Type the situation in plain language. The demo uses local sample SOPs.</p>
+
+              <div class="field">
+                <label for="ldQuestion">Situation or question</label>
+                <textarea id="ldQuestion" placeholder="Example: A parent emailed saying their child was bullied at break time. What should leadership do first?"></textarea>
+                <div class="chip-row">
+                  <button class="chip" data-fill="A parent emailed saying their child was bullied at break time. What should leadership do first?">Bullying complaint</button>
+                  <button class="chip" data-fill="A teacher is absent tomorrow and there is no coverage plan yet. What should leadership do?">Teacher absence</button>
+                  <button class="chip" data-fill="A family is unsure about reenrolling because of cost. What is the best next step?">Reenrollment risk</button>
+                  <button class="chip" data-fill="A student has been absent repeatedly this month. What should leadership do?">Attendance concern</button>
+                </div>
+              </div>
+
+              <div class="grid cols-2">
+                <div class="field">
+                  <label for="ldCategory">Category</label>
+                  <select id="ldCategory">
+                    <option value="general">General</option>
+                    <option value="parents">Parent communication</option>
+                    <option value="incidents">Incident / escalation</option>
+                    <option value="staffing">Staffing / coverage</option>
+                    <option value="enrollment">Enrollment / retention</option>
+                    <option value="attendance">Attendance / student support</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="ldUrgency">Urgency</label>
+                  <select id="ldUrgency">
+                    <option value="routine">Routine</option>
+                    <option value="priority">Priority</option>
+                    <option value="urgent">Urgent</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="inline-actions">
+                <button class="btn primary" id="ldSearchBtn">Search SOPs</button>
+                <button class="btn secondary" id="ldPromptBtn">Build Gemini prompt</button>
+                <button class="btn premium" id="ldPremiumBtn">Premium answer</button>
+              </div>
+              <div class="premium-lock" id="ldPremiumLock">Premium answer stays locked until Premium mode is enabled in Settings and an API key is entered. In this HTML demo, premium output is a preview only.</div>
+            </div>
+
+            <div class="card">
+              <h3>Results</h3>
+              <p class="sub">These boxes update when you search or generate prompts.</p>
+
+              <div class="field">
+                <label>Suggested next steps</label>
+                <div class="result-box" id="ldGuidance">No question yet. Start with a search.</div>
+              </div>
+
+              <div class="field">
+                <label>Gemini prompt pack</label>
+                <div class="prompt-box" id="ldPrompt">Prompt mode is not active yet.</div>
+                <div class="inline-actions">
+                  <button class="btn" id="ldCopyPromptBtn">Copy prompt</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Matched SOPs</label>
+                <div class="list" id="ldMatches"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:18px;">
+            <h3>Search history</h3>
+            <p class="sub">Recent questions asked in this browser.</p>
+            <div class="list" id="ldHistory"></div>
+          </div>
+        </section>
+
+        <section id="view-parentcomms">
+          <div class="view-head">
+            <div class="intro">
+              <h2>Parent Communication Desk</h2>
+              <p>Log incoming concerns, keep the reply process consistent, and generate manual or AI-assisted drafts depending on the active mode.</p>
+            </div>
+          </div>
+
+          <div class="grid cols-2">
+            <div class="card">
+              <h3>Log a parent issue</h3>
+              <p class="sub">This creates a message card in the queue.</p>
+              <div class="field">
+                <label for="pcParent">Parent or family name</label>
+                <input id="pcParent" type="text" placeholder="Example: Lopez family">
+              </div>
+              <div class="grid cols-2">
+                <div class="field">
+                  <label for="pcStudent">Student</label>
+                  <input id="pcStudent" type="text" placeholder="Example: Maya Lopez">
+                </div>
+                <div class="field">
+                  <label for="pcTone">Tone</label>
+                  <select id="pcTone">
+                    <option value="calm">Calm</option>
+                    <option value="concerned">Concerned</option>
+                    <option value="angry">Angry</option>
+                    <option value="confused">Confused</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="pcTopic">Topic</label>
+                <select id="pcTopic">
+                  <option value="bullying">Bullying / conflict</option>
+                  <option value="teacher">Teacher concern</option>
+                  <option value="billing">Billing / fees</option>
+                  <option value="learning">Learning / progress</option>
+                  <option value="attendance">Attendance</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pcSummary">Summary</label>
+                <textarea id="pcSummary" placeholder="What did the parent say?"></textarea>
+              </div>
+              <div class="inline-actions">
+                <button class="btn primary" id="pcAddBtn">Add to queue</button>
+                <button class="btn" id="pcSeedBtn">Load sample example</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Draft panel</h3>
+              <p class="sub">Select a message below, then create a reply helper.</p>
+              <div class="field">
+                <label>Manual draft / prompt / premium preview</label>
+                <div class="prompt-box" id="pcDraftBox">Select a parent message first.</div>
+              </div>
+              <div class="inline-actions">
+                <button class="btn" id="pcManualDraftBtn">Manual draft</button>
+                <button class="btn secondary" id="pcPromptBtn">Gemini prompt</button>
+                <button class="btn premium" id="pcPremiumBtn">Premium draft</button>
+              </div>
+              <div class="premium-lock" id="pcPremiumLock">Premium draft is locked until Premium mode is active with an API key. In this HTML demo, premium output is only a visual preview.</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:18px;">
+            <h3>Communication queue</h3>
+            <p class="sub">Click a card to make it the active message.</p>
+            <div class="list" id="pcList"></div>
+          </div>
+        </section>
+
+        <section id="view-incidents">
+          <div class="view-head">
+            <div class="intro">
+              <h2>Incident & Escalation Hub</h2>
+              <p>Track issues, assign an owner, and see the rule-based escalation path. Premium help stays optional.</p>
+            </div>
+          </div>
+
+          <div class="grid cols-2">
+            <div class="card">
+              <h3>Log an incident</h3>
+              <p class="sub">Use this for safety, behavior, parent conflict, or staff concerns.</p>
+              <div class="grid cols-2">
+                <div class="field">
+                  <label for="incCategory">Category</label>
+                  <select id="incCategory">
+                    <option value="safeguarding">Safeguarding</option>
+                    <option value="behavior">Behavior</option>
+                    <option value="parent">Parent conflict</option>
+                    <option value="staff">Staff issue</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="incSeverity">Severity</label>
+                  <select id="incSeverity">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                    <option value="critical">Critical</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid cols-2">
+                <div class="field">
+                  <label for="incOwner">Owner</label>
+                  <input id="incOwner" type="text" placeholder="Example: Principal">
+                </div>
+                <div class="field">
+                  <label for="incStatus">Status</label>
+                  <select id="incStatus">
+                    <option value="open">Open</option>
+                    <option value="monitoring">Monitoring</option>
+                    <option value="closed">Closed</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="incSummary">Summary</label>
+                <textarea id="incSummary" placeholder="What happened?"></textarea>
+              </div>
+              <div class="inline-actions">
+                <button class="btn primary" id="incAddBtn">Add incident</button>
+                <button class="btn" id="incSeedBtn">Load sample example</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Case helper</h3>
+              <p class="sub">Choose an incident below and create a checklist or prompt.</p>
+              <div class="field">
+                <label>Current case guidance</label>
+                <div class="result-box" id="incGuideBox">Select an incident first.</div>
+              </div>
+              <div class="inline-actions">
+                <button class="btn" id="incChecklistBtn">Checklist</button>
+                <button class="btn secondary" id="incPromptBtn">Gemini prompt</button>
+                <button class="btn premium" id="incPremiumBtn">Premium summary</button>
+              </div>
+              <div class="premium-lock" id="incPremiumLock">Premium incident help is locked until Premium mode is active with an API key.</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:18px;">
+            <h3>Incident log</h3>
+            <p class="sub">The open items count feeds the dashboard and board view.</p>
+            <div class="list" id="incList"></div>
+          </div>
+        </section>
+
+        <section id="view-enrollment">
+          <div class="view-head">
+            <div class="intro">
+              <h2>Enrollment & Retention Command</h2>
+              <p>Track enquiries, watch reenrollment risk, and generate follow-up support without making AI mandatory.</p>
+            </div>
+          </div>
+
+          <div class="grid cols-2">
+            <div class="card">
+              <h3>Add a family enquiry</h3>
+              <p class="sub">This updates the funnel and risk list.</p>
+              <div class="grid cols-2">
+                <div class="field">
+                  <label for="enFamily">Family</label>
+                  <input id="enFamily" type="text" placeholder="Example: Arif family">
+                </div>
+                <div class="field">
+                  <label for="enStage">Stage</label>
+                  <select id="enStage">
+                    <option value="new">New</option>
+                    <option value="tour">Tour booked</option>
+                    <option value="applied">Applied</option>
+                    <option value="reenroll_risk">Reenrollment risk</option>
+                    <option value="enrolled">Enrolled</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid cols-2">
+                <div class="field">
+                  <label for="enStudent">Student</label>
+                  <input id="enStudent" type="text" placeholder="Example: Hadi Arif">
+                </div>
+                <div class="field">
+                  <label for="enLastContact">Days since contact</label>
+                  <input id="enLastContact" type="number" min="0" value="3">
+                </div>
+              </div>
+              <div class="field">
+                <label for="enNotes">Notes</label>
+                <textarea id="enNotes" placeholder="Example: Concerned about affordability and transport."></textarea>
+              </div>
+              <div class="inline-actions">
+                <button class="btn primary" id="enAddBtn">Add family</button>
+                <button class="btn" id="enSeedBtn">Load sample example</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Follow-up helper</h3>
+              <p class="sub">Select a family below, then make the next-step support.</p>
+              <div class="field">
+                <label>Current follow-up</label>
+                <div class="prompt-box" id="enFollowBox">Select a family first.</div>
+              </div>
+              <div class="inline-actions">
+                <button class="btn" id="enPlanBtn">Next-step plan</button>
+                <button class="btn secondary" id="enPromptBtn">Gemini prompt</button>
+                <button class="btn premium" id="enPremiumBtn">Premium outreach</button>
+              </div>
+              <div class="premium-lock" id="enPremiumLock">Premium outreach is locked until Premium mode is active with an API key.</div>
+            </div>
+          </div>
+
+          <div class="grid cols-3" style="margin-top:18px;">
+            <div class="card">
+              <h3>Funnel snapshot</h3>
+              <div id="enFunnel"></div>
+            </div>
+            <div class="card" style="grid-column: span 2;">
+              <h3>Family pipeline</h3>
+              <div class="list" id="enList"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-staffing">
+          <div class="view-head">
+            <div class="intro">
+              <h2>Staffing & Coverage Planner</h2>
+              <p>Record absences, keep coverage visible, and use AI only if you want drafting help later.</p>
+            </div>
+          </div>
+
+          <div class="grid cols-2">
+            <div class="card">
+              <h3>Log staff absence</h3>
+              <p class="sub">This is a workflow-first module. It stays useful without AI.</p>
+              <div class="grid cols-2">
+                <div class="field">
+                  <label for="stTeacher">Teacher / staff</label>
+                  <input id="stTeacher" type="text" placeholder="Example: Mr Rahman">
+                </div>
+                <div class="field">
+                  <label for="stDate">Date</label>
+                  <input id="stDate" type="date">
+                </div>
+              </div>
+              <div class="grid cols-2">
+                <div class="field">
+                  <label for="stClasses">Classes affected</label>
+                  <input id="stClasses" type="number" min="1" value="3">
+                </div>
+                <div class="field">
+                  <label for="stNeed">Need</label>
+                  <select id="stNeed">
+                    <option value="substitute">Substitute teacher</option>
+                    <option value="internal">Internal cover</option>
+                    <option value="split">Split classes</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="stNotes">Notes</label>
+                <textarea id="stNotes" placeholder="Example: Needs Cambridge English cover for lower secondary."></textarea>
+              </div>
+              <div class="inline-actions">
+                <button class="btn primary" id="stAddBtn">Add coverage item</button>
+                <button class="btn" id="stSeedBtn">Load sample example</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Coverage helper</h3>
+              <p class="sub">Select an item below to see the suggested plan.</p>
+              <div class="field">
+                <label>Coverage suggestion</label>
+                <div class="result-box" id="stPlanBox">Select a coverage item first.</div>
+              </div>
+              <div class="inline-actions">
+                <button class="btn" id="stPlanBtn">Coverage plan</button>
+                <button class="btn secondary" id="stPromptBtn">Gemini prompt</button>
+                <button class="btn premium" id="stPremiumBtn">Premium support</button>
+              </div>
+              <div class="premium-lock" id="stPremiumLock">Premium staffing help is locked until Premium mode is active with an API key.</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:18px;">
+            <h3>Coverage board</h3>
+            <div class="list" id="stList"></div>
+          </div>
+        </section>
+
+        <section id="view-meetings">
+          <div class="view-head">
+            <div class="intro">
+              <h2>Leadership Meeting OS</h2>
+              <p>Create agenda items, decisions, and actions. The basic workflow works on its own. Prompt and premium layers are optional.</p>
+            </div>
+          </div>
+
+          <div class="grid cols-2">
+            <div class="card">
+              <h3>Add a meeting item</h3>
+              <p class="sub">Use one form for both decisions and action items.</p>
+              <div class="grid cols-2">
+                <div class="field">
+                  <label for="mtType">Item type</label>
+                  <select id="mtType">
+                    <option value="decision">Decision</option>
+                    <option value="action">Action item</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="mtOwner">Owner</label>
+                  <input id="mtOwner" type="text" placeholder="Example: Head of School">
+                </div>
+              </div>
+              <div class="grid cols-2">
+                <div class="field">
+                  <label for="mtDue">Due date</label>
+                  <input id="mtDue" type="date">
+                </div>
+                <div class="field">
+                  <label for="mtPriority">Priority</label>
+                  <select id="mtPriority">
+                    <option value="normal">Normal</option>
+                    <option value="high">High</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="mtText">Topic or action</label>
+                <textarea id="mtText" placeholder="Example: Confirm parent workshop dates for next month."></textarea>
+              </div>
+              <div class="inline-actions">
+                <button class="btn primary" id="mtAddBtn">Add meeting item</button>
+                <button class="btn" id="mtSeedBtn">Load sample example</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Meeting helper</h3>
+              <p class="sub">Create a weekly summary prompt or a premium preview from current records.</p>
+              <div class="field">
+                <label>Weekly view</label>
+                <div class="prompt-box" id="mtSummaryBox">No summary yet.</div>
+              </div>
+              <div class="inline-actions">
+                <button class="btn" id="mtPlainBtn">Weekly summary</button>
+                <button class="btn secondary" id="mtPromptBtn">Gemini prompt</button>
+                <button class="btn premium" id="mtPremiumBtn">Premium brief</button>
+              </div>
+              <div class="premium-lock" id="mtPremiumLock">Premium meeting brief is locked until Premium mode is active with an API key.</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:18px;">
+            <h3>Agenda and action log</h3>
+            <div class="list" id="mtList"></div>
+          </div>
+        </section>
+
+        <section id="view-attendance">
+          <div class="view-head">
+            <div class="intro">
+              <h2>Attendance & Student Support Radar</h2>
+              <p>Log attendance concerns and see the support path. Keep final decisions human-led in sensitive cases.</p>
+            </div>
+          </div>
+
+          <div class="grid cols-2">
+            <div class="card">
+              <h3>Add an attendance concern</h3>
+              <p class="sub">This is intentionally simple for quick testing.</p>
+              <div class="grid cols-2">
+                <div class="field">
+                  <label for="atStudent">Student</label>
+                  <input id="atStudent" type="text" placeholder="Example: Yusuf Malik">
+                </div>
+                <div class="field">
+                  <label for="atDays">Absence days this month</label>
+                  <input id="atDays" type="number" min="0" value="4">
+                </div>
+              </div>
+              <div class="grid cols-2">
+                <div class="field">
+                  <label for="atYear">Year group</label>
+                  <input id="atYear" type="text" placeholder="Example: Year 7">
+                </div>
+                <div class="field">
+                  <label for="atConcern">Primary concern</label>
+                  <select id="atConcern">
+                    <option value="unexplained">Unexplained absence</option>
+                    <option value="health">Health concern</option>
+                    <option value="family">Family challenge</option>
+                    <option value="engagement">Low engagement</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="atNotes">Notes</label>
+                <textarea id="atNotes" placeholder="Example: Family difficult to reach. Class teacher notes withdrawal in lessons."></textarea>
+              </div>
+              <div class="inline-actions">
+                <button class="btn primary" id="atAddBtn">Add case</button>
+                <button class="btn" id="atSeedBtn">Load sample example</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Support helper</h3>
+              <p class="sub">Select a case below to generate the next step.</p>
+              <div class="field">
+                <label>Support guidance</label>
+                <div class="result-box" id="atGuideBox">Select a case first.</div>
+              </div>
+              <div class="inline-actions">
+                <button class="btn" id="atPlanBtn">Support plan</button>
+                <button class="btn secondary" id="atPromptBtn">Gemini prompt</button>
+                <button class="btn premium" id="atPremiumBtn">Premium summary</button>
+              </div>
+              <div class="premium-lock" id="atPremiumLock">Premium attendance help is locked until Premium mode is active with an API key.</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:18px;">
+            <h3>Attendance watchlist</h3>
+            <div class="list" id="atList"></div>
+          </div>
+        </section>
+
+        <section id="view-board">
+          <div class="view-head">
+            <div class="intro">
+              <h2>Owner / Board Cockpit</h2>
+              <p>Update a few top-line numbers and generate a board narrative. This is the lightest version of the board app.</p>
+            </div>
+          </div>
+
+          <div class="grid cols-2">
+            <div class="card">
+              <h3>Core KPIs</h3>
+              <p class="sub">These values also feed the dashboard.</p>
+
+              <div class="grid cols-2">
+                <div class="field">
+                  <label for="bkEnrollment">Enrollment</label>
+                  <input id="bkEnrollment" type="number" min="0">
+                </div>
+                <div class="field">
+                  <label for="bkRetention">Retention %</label>
+                  <input id="bkRetention" type="number" min="0" max="100">
+                </div>
+              </div>
+              <div class="grid cols-2">
+                <div class="field">
+                  <label for="bkSatisfaction">Parent satisfaction %</label>
+                  <input id="bkSatisfaction" type="number" min="0" max="100">
+                </div>
+                <div class="field">
+                  <label for="bkCashMonths">Cash runway (months)</label>
+                  <input id="bkCashMonths" type="number" min="0" step="0.1">
+                </div>
+              </div>
+              <div class="field">
+                <label for="bkNarrativeNotes">Notes for the board</label>
+                <textarea id="bkNarrativeNotes" placeholder="Example: Strong tours this month but affordability questions continue to rise."></textarea>
+              </div>
+              <div class="inline-actions">
+                <button class="btn primary" id="bkSaveBtn">Save KPIs</button>
+                <button class="btn" id="bkSeedBtn">Load sample notes</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Board narrative</h3>
+              <p class="sub">Generate a simple summary, a Gemini prompt, or a premium preview.</p>
+              <div class="field">
+                <label>Current narrative</label>
+                <div class="prompt-box" id="bkNarrativeBox">No board narrative yet.</div>
+              </div>
+              <div class="inline-actions">
+                <button class="btn" id="bkPlainBtn">Board summary</button>
+                <button class="btn secondary" id="bkPromptBtn">Gemini prompt</button>
+                <button class="btn premium" id="bkPremiumBtn">Premium memo</button>
+              </div>
+              <div class="premium-lock" id="bkPremiumLock">Premium board memo is locked until Premium mode is active with an API key.</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-settings">
+          <div class="view-head">
+            <div class="intro">
+              <h2>Settings</h2>
+              <p>This page controls the demo mode. It does not send any API key anywhere. Everything stays in your browser's local storage.</p>
+            </div>
+          </div>
+
+          <div class="grid cols-2">
+            <div class="card">
+              <h3>General setup</h3>
+              <div class="field">
+                <label for="setSchool">School name</label>
+                <input id="setSchool" type="text" placeholder="Example: Empathy School">
+              </div>
+              <div class="field">
+                <label for="setMode">Mode</label>
+                <select id="setMode">
+                  <option value="off">Basic only</option>
+                  <option value="prompt_only">Prompt only</option>
+                  <option value="direct_api">Premium AI</option>
+                </select>
+                <div class="helper">Basic = workflow only. Prompt only = prepare prompts for Gemini. Premium AI = show premium areas and premium previews in this test HTML.</div>
+              </div>
+              <div class="field">
+                <label for="setProvider">AI provider</label>
+                <select id="setProvider">
+                  <option value="openai">OpenAI</option>
+                  <option value="gemini">Gemini</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="grid cols-2">
+                <div class="field">
+                  <label for="setModel">Model name</label>
+                  <input id="setModel" type="text" placeholder="Example: gpt-4o-mini">
+                </div>
+                <div class="field">
+                  <label for="setBase">Base URL</label>
+                  <input id="setBase" type="text" placeholder="Optional">
+                </div>
+              </div>
+              <div class="field">
+                <label for="setApiKey">API key</label>
+                <input id="setApiKey" type="password" placeholder="Optional for this HTML demo">
+                <div class="helper">This static HTML does not make live API calls. The full server app would use this to unlock real premium actions.</div>
+              </div>
+              <div class="toggle">
+                <input type="checkbox" id="setPreviewPremium">
+                <div>
+                  <div style="font-weight:800; margin-bottom:4px;">Show premium previews in this HTML demo</div>
+                  <div class="muted tiny">Turn this on if you want to visualize the premium answer boxes even though this file is not calling a live API.</div>
+                </div>
+              </div>
+              <div class="inline-actions" style="margin-top:14px;">
+                <button class="btn primary" id="setSaveBtn">Save settings</button>
+                <button class="btn" id="setLoadDefaultsBtn">Restore defaults</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Feature availability</h3>
+              <p class="sub">This helps leadership and IT understand what unlocks in each mode.</p>
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Feature</th>
+                    <th>Basic</th>
+                    <th>Prompt only</th>
+                    <th>Premium</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>SOP search</td>
+                    <td>Yes</td>
+                    <td>Yes</td>
+                    <td>Yes</td>
+                  </tr>
+                  <tr>
+                    <td>Manual templates</td>
+                    <td>Yes</td>
+                    <td>Yes</td>
+                    <td>Yes</td>
+                  </tr>
+                  <tr>
+                    <td>Gemini prompt packs</td>
+                    <td>No</td>
+                    <td>Yes</td>
+                    <td>Yes</td>
+                  </tr>
+                  <tr>
+                    <td>In-app premium answer area</td>
+                    <td>No</td>
+                    <td>No</td>
+                    <td>Yes</td>
+                  </tr>
+                  <tr>
+                    <td>Live API calls</td>
+                    <td>No</td>
+                    <td>No</td>
+                    <td>Not in this HTML demo</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="premium-lock" style="margin-top:14px;">
+                This one-file prototype is for testing the interface and workflow. The full hosted app is the version that should handle real logins, document uploads, database storage, and live API calls.
+              </div>
+
+              <details style="margin-top:14px;">
+                <summary>What is saved in the browser?</summary>
+                <p class="muted" style="margin:12px 0 0;">
+                  Settings, demo records, and search history are saved in your browser using local storage so the page still looks populated when you reopen it.
+                </p>
+              </details>
+            </div>
+          </div>
+
+          <div class="card danger-zone" style="margin-top:18px;">
+            <h3>Reset and export</h3>
+            <p class="sub">Use this if you want a clean test run or want to save the data from the browser.</p>
+            <div class="inline-actions">
+              <button class="btn warn" id="settingsExportBtn">Export JSON</button>
+              <button class="btn" id="settingsImportHintBtn">Import from the top right button</button>
+              <button class="btn" id="settingsResetBtn">Reset everything</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="footer-note">
+        Test HTML only. Premium AI output in this file is a preview, not a live API call.
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "empathyLeadershipHtmlDemoV1";
+
+    const DEFAULT_SOPS = [
+      {
+        id: "sop-parent-complaint",
+        title: "Parent Complaint Triage",
+        tags: ["parents","communication","complaint"],
+        summary: "Acknowledge within one working day, record the issue, classify it, and escalate immediately if there is any safeguarding concern.",
+        actions: [
+          "Acknowledge receipt within one working day.",
+          "Record the issue in the leadership log.",
+          "Classify whether the concern relates to safety, learning, communication, or billing.",
+          "Escalate immediately if any safeguarding risk appears."
+        ]
+      },
+      {
+        id: "sop-bullying",
+        title: "Student Conflict and Bullying Response",
+        tags: ["students","behavior","bullying","parents"],
+        summary: "Secure student safety first, gather facts separately, document what is known, and communicate the next review step to families.",
+        actions: [
+          "Check immediate student safety and supervision.",
+          "Gather separate factual accounts.",
+          "Document what is known, what is not yet known, and who is responsible.",
+          "Set the next contact point with parents."
+        ]
+      },
+      {
+        id: "sop-absence",
+        title: "Staff Absence and Coverage Planning",
+        tags: ["staffing","coverage","operations"],
+        summary: "Confirm absence timing, identify affected classes, assign cover, and communicate changes to the relevant team.",
+        actions: [
+          "Confirm the absence timeline.",
+          "List classes or duties affected.",
+          "Choose substitute, internal cover, or split plan.",
+          "Notify teachers, office, and leadership owners."
+        ]
+      },
+      {
+        id: "sop-attendance",
+        title: "Repeated Student Absence Follow-up",
+        tags: ["attendance","student support","parents"],
+        summary: "Review the attendance pattern, check for safeguarding or welfare concerns, contact the family, and set an intervention owner.",
+        actions: [
+          "Review pattern over time.",
+          "Check whether there is a welfare or safeguarding concern.",
+          "Contact the family and document the outreach.",
+          "Assign a student support owner and next review date."
+        ]
+      },
+      {
+        id: "sop-reenrollment",
+        title: "Reenrollment Risk and Family Retention",
+        tags: ["enrollment","retention","billing","parents"],
+        summary: "Identify the reason for hesitation, respond quickly, and route affordability concerns to the right support pathway.",
+        actions: [
+          "Clarify the main barrier: affordability, trust, logistics, or academic fit.",
+          "Respond with one named owner and next step.",
+          "Offer the relevant support path such as a financial conversation or academic meeting.",
+          "Log the risk so leadership can follow up."
+        ]
+      },
+      {
+        id: "sop-incident",
+        title: "Incident Escalation Matrix",
+        tags: ["incident","risk","safeguarding","leadership"],
+        summary: "Escalate based on severity. High and critical issues need same-day leadership review and tighter documentation.",
+        actions: [
+          "Set severity clearly.",
+          "Assign an owner immediately.",
+          "Move high and critical items to same-day review.",
+          "Document actions, contacts, and pending questions."
+        ]
+      }
+    ];
+
+    const defaultState = {
+      settings: {
+        schoolName: "Empathy School",
+        aiMode: "off",
+        provider: "openai",
+        model: "gpt-4o-mini",
+        baseUrl: "",
+        apiKey: "",
+        previewPremium: true
+      },
+      sops: DEFAULT_SOPS,
+      queryHistory: [
+        {
+          id: "q1",
+          question: "A parent is upset about a bullying incident. What should we do first?",
+          category: "parents",
+          urgency: "priority",
+          createdAt: new Date().toISOString()
+        }
+      ],
+      parentComms: [
+        {
+          id: "pc1",
+          parent: "Lopez family",
+          student: "Maya Lopez",
+          tone: "concerned",
+          topic: "bullying",
+          summary: "Parent says another child has repeatedly excluded Maya and wants to know what the school will do next.",
+          createdAt: new Date().toISOString()
+        }
+      ],
+      incidents: [
+        {
+          id: "inc1",
+          category: "behavior",
+          severity: "medium",
+          owner: "Principal",
+          status: "open",
+          summary: "Break-time conflict between two students. Parent follow-up needed.",
+          createdAt: new Date().toISOString()
+        }
+      ],
+      leads: [
+        {
+          id: "en1",
+          family: "Arif family",
+          student: "Hadi Arif",
+          stage: "reenroll_risk",
+          lastContactDays: 10,
+          notes: "Family loves the school but is worried about affordability next term.",
+          createdAt: new Date().toISOString()
+        }
+      ],
+      absences: [
+        {
+          id: "st1",
+          teacher: "Mr Rahman",
+          date: "",
+          classes: 3,
+          need: "internal",
+          notes: "Needs English cover for lower secondary.",
+          createdAt: new Date().toISOString()
+        }
+      ],
+      meetings: [
+        {
+          id: "mt1",
+          type: "action",
+          owner: "Head of School",
+          due: "",
+          priority: "high",
+          text: "Confirm the parent workshop calendar and comms owner.",
+          createdAt: new Date().toISOString()
+        }
+      ],
+      attendance: [
+        {
+          id: "at1",
+          student: "Yusuf Malik",
+          year: "Year 7",
+          days: 6,
+          concern: "family",
+          notes: "Family has been difficult to reach this month.",
+          createdAt: new Date().toISOString()
+        }
+      ],
+      board: {
+        enrollment: 185,
+        retention: 92,
+        parentSatisfaction: 88,
+        cashMonths: 4.6,
+        notes: "Tours are strong this month, but affordability concerns continue to come up in reenrollment conversations."
+      }
+    };
+
+    let state = loadState();
+    let currentView = "dashboard";
+    let selectedParentId = state.parentComms[0]?.id || null;
+    let selectedIncidentId = state.incidents[0]?.id || null;
+    let selectedLeadId = state.leads[0]?.id || null;
+    let selectedAbsenceId = state.absences[0]?.id || null;
+    let selectedAttendanceId = state.attendance[0]?.id || null;
+
+    const NAV_ITEMS = [
+      { id: "dashboard", label: "Dashboard" },
+      { id: "leadership", label: "Leadership Desk" },
+      { id: "parentcomms", label: "Parent Communication", feature: "AI optional" },
+      { id: "incidents", label: "Incident Hub" },
+      { id: "enrollment", label: "Enrollment & Retention" },
+      { id: "staffing", label: "Staffing & Coverage" },
+      { id: "meetings", label: "Meeting OS" },
+      { id: "attendance", label: "Attendance Radar" },
+      { id: "board", label: "Owner / Board Cockpit" },
+      { id: "settings", label: "Settings" }
+    ];
+
+    function deepClone(obj){
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadState(){
+      try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if(!raw) return deepClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return mergeDefaults(parsed);
+      }catch(e){
+        return deepClone(defaultState);
+      }
+    }
+
+    function mergeDefaults(parsed){
+      const merged = deepClone(defaultState);
+      Object.assign(merged.settings, parsed.settings || {});
+      merged.sops = Array.isArray(parsed.sops) && parsed.sops.length ? parsed.sops : deepClone(DEFAULT_SOPS);
+      merged.queryHistory = Array.isArray(parsed.queryHistory) ? parsed.queryHistory : [];
+      merged.parentComms = Array.isArray(parsed.parentComms) ? parsed.parentComms : [];
+      merged.incidents = Array.isArray(parsed.incidents) ? parsed.incidents : [];
+      merged.leads = Array.isArray(parsed.leads) ? parsed.leads : [];
+      merged.absences = Array.isArray(parsed.absences) ? parsed.absences : [];
+      merged.meetings = Array.isArray(parsed.meetings) ? parsed.meetings : [];
+      merged.attendance = Array.isArray(parsed.attendance) ? parsed.attendance : [];
+      Object.assign(merged.board, parsed.board || {});
+      return merged;
+    }
+
+    function saveState(){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function uid(prefix){
+      return prefix + "-" + Math.random().toString(36).slice(2,9);
+    }
+
+    function todayISO(){
+      return new Date().toISOString().slice(0,10);
+    }
+
+    function isPromptMode(){
+      return state.settings.aiMode === "prompt_only" || state.settings.aiMode === "direct_api";
+    }
+
+    function isPremiumEnabled(){
+      return state.settings.aiMode === "direct_api" && !!state.settings.apiKey.trim();
+    }
+
+    function showPremiumPreview(){
+      return isPremiumEnabled() && !!state.settings.previewPremium;
+    }
+
+    function modeMeta(){
+      const mode = state.settings.aiMode;
+      if(mode === "off"){
+        return {
+          label: "Basic mode",
+          badgeClass: "basic",
+          summary: "Manual workflows are on. AI helpers are turned off.",
+          bannerTitle: "You are in basic mode.",
+          bannerText: "All core leadership workflows work normally. Prompt and premium buttons stay locked.",
+          pills: ["SOP search", "Manual templates", "No AI"]
+        };
+      }
+      if(mode === "prompt_only"){
+        return {
+          label: "Prompt mode",
+          badgeClass: "prompt",
+          summary: "This demo will build prompt packs you can paste into Gemini or another tool.",
+          bannerTitle: "You are in prompt-only mode.",
+          bannerText: "Workflow tools stay manual, but prompt helpers are now available in every relevant module.",
+          pills: ["SOP search", "Gemini prompts", "No in-app AI"]
+        };
+      }
+      return {
+        label: "Premium mode",
+        badgeClass: isPremiumEnabled() ? "premium" : "warn",
+        summary: isPremiumEnabled()
+          ? "Premium mode is selected. This HTML demo shows premium previews, but it does not make live API calls."
+          : "Premium mode is selected, but there is no API key yet. Premium buttons stay locked.",
+        bannerTitle: isPremiumEnabled() ? "Premium mode is active." : "Premium mode is selected but not ready.",
+        bannerText: isPremiumEnabled()
+          ? "Premium areas are visible. In this standalone HTML, those outputs are preview-only. The full hosted app would call the live API."
+          : "Add an API key in Settings to unlock premium preview areas in this standalone HTML demo.",
+        pills: isPremiumEnabled() ? ["Prompt packs", "Premium previews", "Preview only"] : ["Awaiting API key", "Premium locked"]
+      };
+    }
+
+    function renderNav(){
+      const nav = document.getElementById("nav");
+      nav.innerHTML = NAV_ITEMS.map(item => {
+        const active = item.id === currentView ? "active" : "";
+        return `
+          <button class="${active}" data-view="${item.id}">
+            <span>${escapeHtml(item.label)}</span>
+            ${item.feature ? `<span class="mini">${escapeHtml(item.feature)}</span>` : ""}
+          </button>
+        `;
+      }).join("");
+      nav.querySelectorAll("button[data-view]").forEach(btn => {
+        btn.addEventListener("click", () => setView(btn.dataset.view));
+      });
+    }
+
+    function setView(view){
+      currentView = view;
+      document.querySelectorAll(".views section").forEach(section => {
+        section.classList.toggle("active", section.id === "view-" + view);
+      });
+      document.querySelectorAll(".nav button[data-view]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === view);
+      });
+      const titleMap = {
+        dashboard: "Dashboard",
+        leadership: "Leadership Desk",
+        parentcomms: "Parent Communication Desk",
+        incidents: "Incident & Escalation Hub",
+        enrollment: "Enrollment & Retention Command",
+        staffing: "Staffing & Coverage Planner",
+        meetings: "Leadership Meeting OS",
+        attendance: "Attendance & Student Support Radar",
+        board: "Owner / Board Cockpit",
+        settings: "Settings"
+      };
+      const subtitleMap = {
+        dashboard: "A one-file preview of the full leadership platform.",
+        leadership: "Search SOPs and test guidance flow.",
+        parentcomms: "Queue parent concerns and draft responses.",
+        incidents: "Log issues and test escalation logic.",
+        enrollment: "Track families and reenrollment risk.",
+        staffing: "Manage absences and coverage plans.",
+        meetings: "Record decisions and action items.",
+        attendance: "Log attendance concerns and support steps.",
+        board: "Review school KPIs and board messaging.",
+        settings: "Switch between basic, prompt-only, and premium preview modes."
+      };
+      document.getElementById("pageTitle").textContent = titleMap[view] || "Leadership Platform";
+      document.getElementById("pageSubtitle").textContent = subtitleMap[view] || "";
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    function renderMode(){
+      const meta = modeMeta();
+      const badge = document.getElementById("modeBadge");
+      badge.className = "badge " + meta.badgeClass;
+      badge.textContent = meta.label;
+      document.getElementById("modeSummary").textContent = meta.summary;
+      document.getElementById("bannerTitle").textContent = meta.bannerTitle;
+      document.getElementById("bannerText").textContent = meta.bannerText;
+      document.getElementById("bannerPills").innerHTML = meta.pills.map(p => `<span class="pill">${escapeHtml(p)}</span>`).join("");
+
+      // prompt buttons
+      const promptBtns = [
+        "ldPromptBtn","pcPromptBtn","incPromptBtn","enPromptBtn","stPromptBtn","mtPromptBtn","atPromptBtn","bkPromptBtn","ldCopyPromptBtn"
+      ];
+      promptBtns.forEach(id => {
+        const el = document.getElementById(id);
+        if(!el) return;
+        if(id === "ldCopyPromptBtn"){
+          el.disabled = !(document.getElementById("ldPrompt").textContent.trim() && !document.getElementById("ldPrompt").textContent.includes("not active"));
+        }else{
+          el.disabled = !isPromptMode();
+        }
+      });
+
+      // premium buttons and locks
+      [
+        ["ldPremiumBtn","ldPremiumLock"],["pcPremiumBtn","pcPremiumLock"],["incPremiumBtn","incPremiumLock"],
+        ["enPremiumBtn","enPremiumLock"],["stPremiumBtn","stPremiumLock"],["mtPremiumBtn","mtPremiumLock"],
+        ["atPremiumBtn","atPremiumLock"],["bkPremiumBtn","bkPremiumLock"]
+      ].forEach(([btnId, lockId]) => {
+        const btn = document.getElementById(btnId);
+        const lock = document.getElementById(lockId);
+        if(btn) btn.disabled = !isPremiumEnabled();
+        if(lock) lock.style.display = isPremiumEnabled() ? "none" : "block";
+      });
+    }
+
+    function renderDashboard(){
+      document.getElementById("dashOpenIncidents").textContent = state.incidents.filter(i => i.status !== "closed").length;
+      document.getElementById("dashNewEnquiries").textContent = state.leads.filter(i => i.stage !== "enrolled").length;
+      document.getElementById("dashAbsences").textContent = state.absences.length;
+      document.getElementById("dashAttendanceFlags").textContent = state.attendance.length;
+
+      const recent = state.queryHistory.slice().reverse().slice(0,4);
+      document.getElementById("dashboardRecentQueries").innerHTML = recent.length ? recent.map(item => `
+        <div class="item">
+          <h4>${escapeHtml(item.question)}</h4>
+          <p>${capitalize(item.category)} · ${capitalize(item.urgency)} · ${formatDateTime(item.createdAt)}</p>
+        </div>
+      `).join("") : `<div class="empty">No Leadership Desk searches yet.</div>`;
+
+      const board = state.board;
+      document.getElementById("dashboardBoardSummary").innerHTML = `
+        <div class="item">
+          <h4>Enrollment</h4>
+          <p>${board.enrollment} students</p>
+        </div>
+        <div class="item">
+          <h4>Retention</h4>
+          <p>${board.retention}%</p>
+        </div>
+        <div class="item">
+          <h4>Parent satisfaction</h4>
+          <p>${board.parentSatisfaction}%</p>
+        </div>
+        <div class="item">
+          <h4>Cash runway</h4>
+          <p>${board.cashMonths} months</p>
+        </div>
+      `;
+    }
+
+    function scoreSop(query, sop){
+      const q = query.toLowerCase();
+      let score = 0;
+      const words = q.split(/[^a-z0-9]+/).filter(Boolean);
+      words.forEach(w => {
+        if(sop.title.toLowerCase().includes(w)) score += 4;
+        if(sop.summary.toLowerCase().includes(w)) score += 3;
+        if((sop.tags || []).some(tag => tag.toLowerCase().includes(w))) score += 2;
+        (sop.actions || []).forEach(a => { if(a.toLowerCase().includes(w)) score += 1; });
+      });
+      if(q.includes("bully") || q.includes("bullied")){
+        if(sop.id === "sop-bullying") score += 10;
+      }
+      if(q.includes("parent")){
+        if(sop.id === "sop-parent-complaint") score += 4;
+      }
+      if(q.includes("absent") || q.includes("coverage")){
+        if(sop.id === "sop-absence") score += 10;
+      }
+      if(q.includes("attendance") || q.includes("absent repeatedly")){
+        if(sop.id === "sop-attendance") score += 8;
+      }
+      if(q.includes("reenroll") || q.includes("cost") || q.includes("afford")){
+        if(sop.id === "sop-reenrollment") score += 10;
+      }
+      if(q.includes("incident") || q.includes("escalat")){
+        if(sop.id === "sop-incident") score += 8;
+      }
+      return score;
+    }
+
+    function getTopSops(query, top = 3){
+      return state.sops
+        .map(sop => ({...sop, score: scoreSop(query, sop)}))
+        .sort((a,b) => b.score - a.score)
+        .slice(0, top)
+        .filter(x => x.score > 0);
+    }
+
+    function buildRuleGuidance(question, category, urgency, matches){
+      if(!question.trim()) return "No question yet. Start with a search.";
+      const lines = [];
+      lines.push("Recommended action");
+      if(matches.length){
+        const primary = matches[0];
+        lines.push("• Start with: " + primary.actions[0]);
+        primary.actions.slice(1,4).forEach(a => lines.push("• " + a));
+      }else{
+        lines.push("• Clarify the issue, assign an owner, and document the next step.");
+        lines.push("• Search the relevant SOP and confirm the escalation path.");
+      }
+      lines.push("");
+      lines.push("Why");
+      lines.push("• This answer is based on matched SOPs in the local sample library.");
+      lines.push("• Category: " + capitalize(category) + " | Urgency: " + capitalize(urgency));
+      if(urgency === "urgent"){
+        lines.push("• Because urgency is high, same-day review is recommended.");
+      }
+      if(/safe|safeguard|harm|abuse/i.test(question)){
+        lines.push("• Possible safeguarding language detected. Human escalation should happen immediately.");
+      }
+      return lines.join("\n");
+    }
+
+    function buildPromptPack(question, matches, purpose){
+      const sopText = matches.length
+        ? matches.map((m, idx) => `${idx+1}. ${m.title}: ${m.summary}`).join("\n")
+        : "No exact SOP matched. Ask for a cautious answer and request assumptions to be stated.";
+      return [
+        `You are helping a school leadership team.`,
+        `Goal: ${purpose || "Provide a practical, policy-aware response."}`,
+        ``,
+        `Situation:`,
+        question || "No question provided.",
+        ``,
+        `Relevant SOP context:`,
+        sopText,
+        ``,
+        `Please produce:`,
+        `1. A short recommended action plan`,
+        `2. A calm explanation for leadership`,
+        `3. Any escalation warnings`,
+        `4. A draft message if relevant`,
+        ``,
+        `Keep the tone calm, school-safe, and practical. State when a human should decide instead of the AI.`
+      ].join("\n");
+    }
+
+    function buildPremiumPreview(question, matches, kind){
+      const primary = matches[0];
+      const actions = primary ? primary.actions.slice(0,4) : [
+        "Clarify the facts.",
+        "Assign an owner.",
+        "Document the case.",
+        "Set a review time."
+      ];
+      const summary = primary ? primary.summary : "No exact SOP matched in the demo library.";
+      const confidence = primary ? "High" : "Moderate";
+      return [
+        `${kind || "Premium"} preview`,
+        ``,
+        `Recommended action`,
+        actions.map(a => "• " + a).join("\n"),
+        ``,
+        `Reasoning`,
+        `• ${summary}`,
+        `• The system would normally use the configured model to tailor the wording to the exact case.`,
+        ``,
+        `Escalation note`,
+        `• Keep final decisions human-led for safety, legal, employment, or crisis communication issues.`,
+        ``,
+        `Confidence`,
+        `• ${confidence}`
+      ].join("\n");
+    }
+
+    function addQueryHistory(question, category, urgency){
+      state.queryHistory.push({
+        id: uid("q"),
+        question: question.trim(),
+        category,
+        urgency,
+        createdAt: new Date().toISOString()
+      });
+      if(state.queryHistory.length > 30){
+        state.queryHistory = state.queryHistory.slice(-30);
+      }
+    }
+
+    function renderLeadershipHistory(){
+      const wrap = document.getElementById("ldHistory");
+      const items = state.queryHistory.slice().reverse().slice(0,8);
+      wrap.innerHTML = items.length ? items.map(item => `
+        <div class="item">
+          <h4>${escapeHtml(item.question)}</h4>
+          <p>${capitalize(item.category)} · ${capitalize(item.urgency)} · ${formatDateTime(item.createdAt)}</p>
+        </div>
+      `).join("") : `<div class="empty">No searches yet.</div>`;
+    }
+
+    function renderParentList(){
+      const list = document.getElementById("pcList");
+      if(!state.parentComms.length){
+        list.innerHTML = `<div class="empty">No parent issues yet.</div>`;
+        return;
+      }
+      list.innerHTML = state.parentComms.slice().reverse().map(item => `
+        <div class="item ${selectedParentId === item.id ? 'selected' : ''}" data-pc-id="${item.id}" style="${selectedParentId === item.id ? 'border-color:#9cb7f6; box-shadow:0 0 0 4px rgba(36,87,214,.08);' : ''}">
+          <div class="split">
+            <div>
+              <h4>${escapeHtml(item.parent)} · ${escapeHtml(item.student)}</h4>
+              <p>${escapeHtml(item.summary)}</p>
+              <div class="meta">
+                <span class="badge ${toneBadge(item.tone)}">${capitalize(item.tone)}</span>
+                <span class="tag">${escapeHtml(item.topic)}</span>
+                <span class="tiny muted">${formatDateTime(item.createdAt)}</span>
+              </div>
+            </div>
+            <div class="inline-actions">
+              <button class="btn ghost" data-pc-select="${item.id}">Select</button>
+              <button class="btn ghost" data-pc-delete="${item.id}">Delete</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+      list.querySelectorAll("[data-pc-select]").forEach(btn => btn.addEventListener("click", () => {
+        selectedParentId = btn.dataset.pcSelect;
+        renderParentList();
+      }));
+      list.querySelectorAll("[data-pc-delete]").forEach(btn => btn.addEventListener("click", () => {
+        if(confirm("Delete this parent communication item?")){
+          state.parentComms = state.parentComms.filter(i => i.id !== btn.dataset.pcDelete);
+          if(selectedParentId === btn.dataset.pcDelete) selectedParentId = state.parentComms[0]?.id || null;
+          saveState();
+        }
+      }));
+    }
+
+    function renderIncidentList(){
+      const list = document.getElementById("incList");
+      if(!state.incidents.length){
+        list.innerHTML = `<div class="empty">No incidents yet.</div>`;
+        return;
+      }
+      list.innerHTML = state.incidents.slice().reverse().map(item => `
+        <div class="item" style="${selectedIncidentId === item.id ? 'border-color:#9cb7f6; box-shadow:0 0 0 4px rgba(36,87,214,.08);' : ''}">
+          <div class="split">
+            <div>
+              <h4>${capitalize(item.category)} incident</h4>
+              <p>${escapeHtml(item.summary)}</p>
+              <div class="meta">
+                <span class="badge ${severityBadge(item.severity)}">${capitalize(item.severity)}</span>
+                <span class="tag">${capitalize(item.status)}</span>
+                <span class="tiny muted">Owner: ${escapeHtml(item.owner)}</span>
+              </div>
+            </div>
+            <div class="inline-actions">
+              <button class="btn ghost" data-inc-select="${item.id}">Select</button>
+              <button class="btn ghost" data-inc-delete="${item.id}">Delete</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+      list.querySelectorAll("[data-inc-select]").forEach(btn => btn.addEventListener("click", () => {
+        selectedIncidentId = btn.dataset.incSelect;
+        renderIncidentList();
+      }));
+      list.querySelectorAll("[data-inc-delete]").forEach(btn => btn.addEventListener("click", () => {
+        if(confirm("Delete this incident?")){
+          state.incidents = state.incidents.filter(i => i.id !== btn.dataset.incDelete);
+          if(selectedIncidentId === btn.dataset.incDelete) selectedIncidentId = state.incidents[0]?.id || null;
+          saveState();
+        }
+      }));
+    }
+
+    function renderEnrollment(){
+      const funnel = {
+        new: 0, tour: 0, applied: 0, reenroll_risk: 0, enrolled: 0
+      };
+      state.leads.forEach(l => { funnel[l.stage] = (funnel[l.stage] || 0) + 1; });
+      document.getElementById("enFunnel").innerHTML = `
+        <div class="list">
+          ${[
+            ["New", funnel.new],
+            ["Tour booked", funnel.tour],
+            ["Applied", funnel.applied],
+            ["Reenrollment risk", funnel.reenroll_risk],
+            ["Enrolled", funnel.enrolled]
+          ].map(([k,v]) => `
+            <div class="item">
+              <div class="split">
+                <h4>${k}</h4>
+                <span class="badge ${k === "Reenrollment risk" && v ? "warn" : "basic"}">${v}</span>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      const list = document.getElementById("enList");
+      if(!state.leads.length){
+        list.innerHTML = `<div class="empty">No families in the pipeline yet.</div>`;
+        return;
+      }
+      list.innerHTML = state.leads.slice().reverse().map(item => `
+        <div class="item" style="${selectedLeadId === item.id ? 'border-color:#9cb7f6; box-shadow:0 0 0 4px rgba(36,87,214,.08);' : ''}">
+          <div class="split">
+            <div>
+              <h4>${escapeHtml(item.family)} · ${escapeHtml(item.student)}</h4>
+              <p>${escapeHtml(item.notes)}</p>
+              <div class="meta">
+                <span class="tag">${stageLabel(item.stage)}</span>
+                <span class="tiny muted">${item.lastContactDays} days since contact</span>
+                ${renderRiskBadge(getLeadRisk(item))}
+              </div>
+            </div>
+            <div class="inline-actions">
+              <button class="btn ghost" data-en-select="${item.id}">Select</button>
+              <button class="btn ghost" data-en-delete="${item.id}">Delete</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+      list.querySelectorAll("[data-en-select]").forEach(btn => btn.addEventListener("click", () => {
+        selectedLeadId = btn.dataset.enSelect;
+        renderEnrollment();
+      }));
+      list.querySelectorAll("[data-en-delete]").forEach(btn => btn.addEventListener("click", () => {
+        if(confirm("Delete this family record?")){
+          state.leads = state.leads.filter(i => i.id !== btn.dataset.enDelete);
+          if(selectedLeadId === btn.dataset.enDelete) selectedLeadId = state.leads[0]?.id || null;
+          saveState();
+        }
+      }));
+    }
+
+    function renderStaffing(){
+      const list = document.getElementById("stList");
+      if(!state.absences.length){
+        list.innerHTML = `<div class="empty">No coverage items yet.</div>`;
+        return;
+      }
+      list.innerHTML = state.absences.slice().reverse().map(item => `
+        <div class="item" style="${selectedAbsenceId === item.id ? 'border-color:#9cb7f6; box-shadow:0 0 0 4px rgba(36,87,214,.08);' : ''}">
+          <div class="split">
+            <div>
+              <h4>${escapeHtml(item.teacher)}</h4>
+              <p>${escapeHtml(item.notes)}</p>
+              <div class="meta">
+                <span class="tag">${escapeHtml(item.need)}</span>
+                <span class="tiny muted">${item.classes} classes${item.date ? " · " + item.date : ""}</span>
+              </div>
+            </div>
+            <div class="inline-actions">
+              <button class="btn ghost" data-st-select="${item.id}">Select</button>
+              <button class="btn ghost" data-st-delete="${item.id}">Delete</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+      list.querySelectorAll("[data-st-select]").forEach(btn => btn.addEventListener("click", () => {
+        selectedAbsenceId = btn.dataset.stSelect;
+        renderStaffing();
+      }));
+      list.querySelectorAll("[data-st-delete]").forEach(btn => btn.addEventListener("click", () => {
+        if(confirm("Delete this coverage item?")){
+          state.absences = state.absences.filter(i => i.id !== btn.dataset.stDelete);
+          if(selectedAbsenceId === btn.dataset.stDelete) selectedAbsenceId = state.absences[0]?.id || null;
+          saveState();
+        }
+      }));
+    }
+
+    function renderMeetings(){
+      const list = document.getElementById("mtList");
+      if(!state.meetings.length){
+        list.innerHTML = `<div class="empty">No meeting items yet.</div>`;
+        return;
+      }
+      list.innerHTML = state.meetings.slice().reverse().map(item => `
+        <div class="item">
+          <div class="split">
+            <div>
+              <h4>${capitalize(item.type)} · ${escapeHtml(item.text)}</h4>
+              <p>Owner: ${escapeHtml(item.owner)}${item.due ? " · Due: " + escapeHtml(item.due) : ""}</p>
+              <div class="meta">
+                <span class="tag">${capitalize(item.priority)}</span>
+                <span class="tiny muted">${formatDateTime(item.createdAt)}</span>
+              </div>
+            </div>
+            <div class="inline-actions">
+              <button class="btn ghost" data-mt-delete="${item.id}">Delete</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+      list.querySelectorAll("[data-mt-delete]").forEach(btn => btn.addEventListener("click", () => {
+        if(confirm("Delete this meeting item?")){
+          state.meetings = state.meetings.filter(i => i.id !== btn.dataset.mtDelete);
+          saveState();
+        }
+      }));
+    }
+
+    function renderAttendance(){
+      const list = document.getElementById("atList");
+      if(!state.attendance.length){
+        list.innerHTML = `<div class="empty">No attendance cases yet.</div>`;
+        return;
+      }
+      list.innerHTML = state.attendance.slice().reverse().map(item => `
+        <div class="item" style="${selectedAttendanceId === item.id ? 'border-color:#9cb7f6; box-shadow:0 0 0 4px rgba(36,87,214,.08);' : ''}">
+          <div class="split">
+            <div>
+              <h4>${escapeHtml(item.student)} · ${escapeHtml(item.year)}</h4>
+              <p>${escapeHtml(item.notes)}</p>
+              <div class="meta">
+                ${renderRiskBadge(getAttendanceRisk(item))}
+                <span class="tag">${escapeHtml(item.concern)}</span>
+                <span class="tiny muted">${item.days} days this month</span>
+              </div>
+            </div>
+            <div class="inline-actions">
+              <button class="btn ghost" data-at-select="${item.id}">Select</button>
+              <button class="btn ghost" data-at-delete="${item.id}">Delete</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+      list.querySelectorAll("[data-at-select]").forEach(btn => btn.addEventListener("click", () => {
+        selectedAttendanceId = btn.dataset.atSelect;
+        renderAttendance();
+      }));
+      list.querySelectorAll("[data-at-delete]").forEach(btn => btn.addEventListener("click", () => {
+        if(confirm("Delete this attendance case?")){
+          state.attendance = state.attendance.filter(i => i.id !== btn.dataset.atDelete);
+          if(selectedAttendanceId === btn.dataset.atDelete) selectedAttendanceId = state.attendance[0]?.id || null;
+          saveState();
+        }
+      }));
+    }
+
+    function renderSettings(){
+      document.getElementById("setSchool").value = state.settings.schoolName;
+      document.getElementById("setMode").value = state.settings.aiMode;
+      document.getElementById("setProvider").value = state.settings.provider;
+      document.getElementById("setModel").value = state.settings.model;
+      document.getElementById("setBase").value = state.settings.baseUrl || "";
+      document.getElementById("setApiKey").value = state.settings.apiKey;
+      document.getElementById("setPreviewPremium").checked = !!state.settings.previewPremium;
+    }
+
+    function renderAll(){
+      renderNav();
+      renderMode();
+      renderDashboard();
+      renderLeadershipHistory();
+      renderParentList();
+      renderIncidentList();
+      renderEnrollment();
+      renderStaffing();
+      renderMeetings();
+      renderAttendance();
+      renderSettings();
+      setView(currentView);
+    }
+
+    function toneBadge(tone){
+      if(tone === "angry") return "risk";
+      if(tone === "concerned") return "warn";
+      return "basic";
+    }
+
+    function severityBadge(severity){
+      if(severity === "critical" || severity === "high") return "risk";
+      if(severity === "medium") return "warn";
+      return "good";
+    }
+
+    function escapeHtml(str){
+      return String(str ?? "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;");
+    }
+
+    function capitalize(str){
+      return String(str || "")
+        .replaceAll("_"," ")
+        .replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    function formatDateTime(iso){
+      try{
+        const d = new Date(iso);
+        return d.toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
+      }catch(e){
+        return iso || "";
+      }
+    }
+
+    function renderRiskBadge(level){
+      const cls = level === "High" ? "risk" : level === "Medium" ? "warn" : "good";
+      return `<span class="badge ${cls}">${level} risk</span>`;
+    }
+
+    function getLeadRisk(item){
+      let score = 0;
+      if(item.stage === "reenroll_risk") score += 2;
+      if(item.lastContactDays >= 7) score += 1;
+      if(/afford|cost|fee|finance|billing/i.test(item.notes)) score += 2;
+      if(score >= 3) return "High";
+      if(score >= 2) return "Medium";
+      return "Low";
+    }
+
+    function getAttendanceRisk(item){
+      let score = 0;
+      if(Number(item.days) >= 8) score += 2;
+      if(Number(item.days) >= 4) score += 1;
+      if(item.concern === "family" || item.concern === "unexplained") score += 1;
+      return score >= 3 ? "High" : score >= 2 ? "Medium" : "Low";
+    }
+
+    function stageLabel(stage){
+      return {
+        new: "New",
+        tour: "Tour booked",
+        applied: "Applied",
+        reenroll_risk: "Reenrollment risk",
+        enrolled: "Enrolled"
+      }[stage] || capitalize(stage);
+    }
+
+    // Leadership desk actions
+    document.getElementById("ldSearchBtn").addEventListener("click", () => {
+      const question = document.getElementById("ldQuestion").value.trim();
+      const category = document.getElementById("ldCategory").value;
+      const urgency = document.getElementById("ldUrgency").value;
+      const matches = getTopSops(question);
+      document.getElementById("ldGuidance").textContent = buildRuleGuidance(question, category, urgency, matches);
+      document.getElementById("ldMatches").innerHTML = matches.length ? matches.map(item => `
+        <div class="item">
+          <h4>${escapeHtml(item.title)}</h4>
+          <p>${escapeHtml(item.summary)}</p>
+          <div class="meta">
+            ${item.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
+          </div>
+        </div>
+      `).join("") : `<div class="empty">No strong matches found in the sample SOP set.</div>`;
+      addQueryHistory(question || "Untitled question", category, urgency);
+      document.getElementById("ldPrompt").textContent = isPromptMode()
+        ? buildPromptPack(question, matches, "Help a school leadership team answer this operational question.")
+        : "Prompt mode is not active yet.";
+      document.getElementById("ldCopyPromptBtn").disabled = !isPromptMode();
+      saveState();
+    });
+
+    document.querySelectorAll(".chip[data-fill]").forEach(chip => chip.addEventListener("click", () => {
+      document.getElementById("ldQuestion").value = chip.dataset.fill;
+    }));
+
+    document.getElementById("ldPromptBtn").addEventListener("click", () => {
+      if(!isPromptMode()) return;
+      const question = document.getElementById("ldQuestion").value.trim();
+      const matches = getTopSops(question);
+      document.getElementById("ldPrompt").textContent = buildPromptPack(question, matches, "Create a careful, practical leadership answer.");
+      document.getElementById("ldCopyPromptBtn").disabled = false;
+    });
+
+    document.getElementById("ldCopyPromptBtn").addEventListener("click", async () => {
+      const text = document.getElementById("ldPrompt").textContent;
+      try{
+        await navigator.clipboard.writeText(text);
+        alert("Prompt copied.");
+      }catch(e){
+        alert("Could not copy automatically. You can still copy it manually.");
+      }
+    });
+
+    document.getElementById("ldPremiumBtn").addEventListener("click", () => {
+      if(!isPremiumEnabled()) return;
+      const question = document.getElementById("ldQuestion").value.trim();
+      const matches = getTopSops(question);
+      document.getElementById("ldGuidance").textContent = showPremiumPreview()
+        ? buildPremiumPreview(question, matches, "Leadership answer")
+        : "Premium preview is disabled in Settings.";
+    });
+
+    // Parent comms
+    document.getElementById("pcAddBtn").addEventListener("click", () => {
+      const item = {
+        id: uid("pc"),
+        parent: document.getElementById("pcParent").value.trim(),
+        student: document.getElementById("pcStudent").value.trim(),
+        tone: document.getElementById("pcTone").value,
+        topic: document.getElementById("pcTopic").value,
+        summary: document.getElementById("pcSummary").value.trim(),
+        createdAt: new Date().toISOString()
+      };
+      if(!item.parent || !item.summary){
+        alert("Please add at least a parent name and summary.");
+        return;
+      }
+      state.parentComms.push(item);
+      selectedParentId = item.id;
+      clearParentForm();
+      saveState();
+    });
+
+    document.getElementById("pcSeedBtn").addEventListener("click", () => {
+      document.getElementById("pcParent").value = "Lopez family";
+      document.getElementById("pcStudent").value = "Maya Lopez";
+      document.getElementById("pcTone").value = "concerned";
+      document.getElementById("pcTopic").value = "bullying";
+      document.getElementById("pcSummary").value = "Parent says Maya is being excluded at break time and wants to know the next steps.";
+    });
+
+    function getSelectedParent(){
+      return state.parentComms.find(i => i.id === selectedParentId) || null;
+    }
+
+    document.getElementById("pcManualDraftBtn").addEventListener("click", () => {
+      const item = getSelectedParent();
+      if(!item){
+        alert("Select a parent message first.");
+        return;
+      }
+      document.getElementById("pcDraftBox").textContent = [
+        `Dear ${item.parent},`,
+        ``,
+        `Thank you for your message about ${item.student}. We appreciate you raising this concern.`,
+        `We are reviewing the matter carefully and will follow up with the next step after gathering the relevant information.`,
+        `If there is anything urgent affecting immediate safety, please let us know right away.`,
+        ``,
+        `Warmly,`,
+        `Leadership Team`
+      ].join("\n");
+    });
+
+    document.getElementById("pcPromptBtn").addEventListener("click", () => {
+      if(!isPromptMode()) return;
+      const item = getSelectedParent();
+      if(!item){
+        alert("Select a parent message first.");
+        return;
+      }
+      document.getElementById("pcDraftBox").textContent = buildPromptPack(
+        `Draft a parent reply.\nParent: ${item.parent}\nStudent: ${item.student}\nTopic: ${item.topic}\nTone: ${item.tone}\nSummary: ${item.summary}`,
+        getTopSops(item.summary + " " + item.topic),
+        "Write a calm parent reply from school leadership."
+      );
+    });
+
+    document.getElementById("pcPremiumBtn").addEventListener("click", () => {
+      if(!isPremiumEnabled()) return;
+      const item = getSelectedParent();
+      if(!item){
+        alert("Select a parent message first.");
+        return;
+      }
+      document.getElementById("pcDraftBox").textContent = showPremiumPreview()
+        ? [
+            "Premium draft preview",
+            "",
+            `Dear ${item.parent},`,
+            "",
+            `Thank you for reaching out about ${item.student}. We take this seriously and are reviewing the situation carefully.`,
+            `Our next step is to gather the relevant facts and ensure the appropriate follow-up is in place.`,
+            `We will update you again after this review.`,
+            "",
+            "Kind regards,",
+            "School Leadership"
+          ].join("\n")
+        : "Premium preview is disabled in Settings.";
+    });
+
+    function clearParentForm(){
+      document.getElementById("pcParent").value = "";
+      document.getElementById("pcStudent").value = "";
+      document.getElementById("pcTone").value = "calm";
+      document.getElementById("pcTopic").value = "bullying";
+      document.getElementById("pcSummary").value = "";
+    }
+
+    // Incidents
+    document.getElementById("incAddBtn").addEventListener("click", () => {
+      const item = {
+        id: uid("inc"),
+        category: document.getElementById("incCategory").value,
+        severity: document.getElementById("incSeverity").value,
+        owner: document.getElementById("incOwner").value.trim() || "Leadership",
+        status: document.getElementById("incStatus").value,
+        summary: document.getElementById("incSummary").value.trim(),
+        createdAt: new Date().toISOString()
+      };
+      if(!item.summary){
+        alert("Please add a summary.");
+        return;
+      }
+      state.incidents.push(item);
+      selectedIncidentId = item.id;
+      clearIncidentForm();
+      saveState();
+    });
+
+    document.getElementById("incSeedBtn").addEventListener("click", () => {
+      document.getElementById("incCategory").value = "parent";
+      document.getElementById("incSeverity").value = "high";
+      document.getElementById("incOwner").value = "Head of School";
+      document.getElementById("incStatus").value = "open";
+      document.getElementById("incSummary").value = "A parent threatened to post publicly before the school had responded.";
+    });
+
+    function getSelectedIncident(){
+      return state.incidents.find(i => i.id === selectedIncidentId) || null;
+    }
+
+    function buildIncidentChecklist(item){
+      const lines = ["Checklist"];
+      lines.push("• Confirm severity and assign the owner.");
+      if(item.severity === "high" || item.severity === "critical"){
+        lines.push("• Move to same-day leadership review.");
+      }
+      if(item.category === "safeguarding"){
+        lines.push("• Escalate immediately under safeguarding policy.");
+      }
+      lines.push("• Document facts, contacts, and unresolved questions.");
+      lines.push("• Confirm next update time.");
+      return lines.join("\n");
+    }
+
+    document.getElementById("incChecklistBtn").addEventListener("click", () => {
+      const item = getSelectedIncident();
+      if(!item){
+        alert("Select an incident first.");
+        return;
+      }
+      document.getElementById("incGuideBox").textContent = buildIncidentChecklist(item);
+    });
+
+    document.getElementById("incPromptBtn").addEventListener("click", () => {
+      if(!isPromptMode()) return;
+      const item = getSelectedIncident();
+      if(!item){
+        alert("Select an incident first.");
+        return;
+      }
+      document.getElementById("incGuideBox").textContent = buildPromptPack(
+        `Prepare leadership guidance for this incident.\nCategory: ${item.category}\nSeverity: ${item.severity}\nOwner: ${item.owner}\nSummary: ${item.summary}`,
+        getTopSops(item.summary + " " + item.category + " incident"),
+        "Create a case summary, action list, and escalation note."
+      );
+    });
+
+    document.getElementById("incPremiumBtn").addEventListener("click", () => {
+      if(!isPremiumEnabled()) return;
+      const item = getSelectedIncident();
+      if(!item){
+        alert("Select an incident first.");
+        return;
+      }
+      document.getElementById("incGuideBox").textContent = showPremiumPreview()
+        ? buildPremiumPreview(item.summary, getTopSops(item.summary + " " + item.category), "Incident summary")
+        : "Premium preview is disabled in Settings.";
+    });
+
+    function clearIncidentForm(){
+      document.getElementById("incCategory").value = "safeguarding";
+      document.getElementById("incSeverity").value = "low";
+      document.getElementById("incOwner").value = "";
+      document.getElementById("incStatus").value = "open";
+      document.getElementById("incSummary").value = "";
+    }
+
+    // Enrollment
+    document.getElementById("enAddBtn").addEventListener("click", () => {
+      const item = {
+        id: uid("en"),
+        family: document.getElementById("enFamily").value.trim(),
+        student: document.getElementById("enStudent").value.trim(),
+        stage: document.getElementById("enStage").value,
+        lastContactDays: Number(document.getElementById("enLastContact").value || 0),
+        notes: document.getElementById("enNotes").value.trim(),
+        createdAt: new Date().toISOString()
+      };
+      if(!item.family || !item.student){
+        alert("Please add family and student names.");
+        return;
+      }
+      state.leads.push(item);
+      selectedLeadId = item.id;
+      clearEnrollmentForm();
+      saveState();
+    });
+
+    document.getElementById("enSeedBtn").addEventListener("click", () => {
+      document.getElementById("enFamily").value = "Arif family";
+      document.getElementById("enStudent").value = "Hadi Arif";
+      document.getElementById("enStage").value = "reenroll_risk";
+      document.getElementById("enLastContact").value = 12;
+      document.getElementById("enNotes").value = "Family loves the school but is worried about affordability next term.";
+    });
+
+    function getSelectedLead(){
+      return state.leads.find(i => i.id === selectedLeadId) || null;
+    }
+
+    document.getElementById("enPlanBtn").addEventListener("click", () => {
+      const item = getSelectedLead();
+      if(!item){
+        alert("Select a family first.");
+        return;
+      }
+      const risk = getLeadRisk(item);
+      document.getElementById("enFollowBox").textContent = [
+        `Next-step plan`,
+        ``,
+        `• Risk level: ${risk}`,
+        `• Owner: Admissions or leadership owner for this family`,
+        `• Immediate action: respond within one working day`,
+        /afford|cost|fee|finance/i.test(item.notes)
+          ? `• Route affordability concerns to the financial conversation pathway`
+          : `• Clarify the main barrier and book the right next conversation`,
+        `• Set the next follow-up date`
+      ].join("\n");
+    });
+
+    document.getElementById("enPromptBtn").addEventListener("click", () => {
+      if(!isPromptMode()) return;
+      const item = getSelectedLead();
+      if(!item){
+        alert("Select a family first.");
+        return;
+      }
+      document.getElementById("enFollowBox").textContent = buildPromptPack(
+        `Draft a reenrollment follow-up.\nFamily: ${item.family}\nStudent: ${item.student}\nStage: ${item.stage}\nDays since contact: ${item.lastContactDays}\nNotes: ${item.notes}`,
+        getTopSops(item.notes + " reenrollment"),
+        "Create a follow-up plan and draft outreach."
+      );
+    });
+
+    document.getElementById("enPremiumBtn").addEventListener("click", () => {
+      if(!isPremiumEnabled()) return;
+      const item = getSelectedLead();
+      if(!item){
+        alert("Select a family first.");
+        return;
+      }
+      document.getElementById("enFollowBox").textContent = showPremiumPreview()
+        ? [
+            "Premium outreach preview",
+            "",
+            `Family: ${item.family}`,
+            `Risk: ${getLeadRisk(item)}`,
+            "",
+            "Recommended approach",
+            "• Acknowledge the family's positive connection to the school.",
+            "• Address the affordability concern directly and respectfully.",
+            "• Offer a named next step with a time-bound follow-up.",
+            "",
+            "Draft opener",
+            `Thank you for continuing the conversation about ${item.student}. We would love to support the next step in a way that feels clear and manageable for your family.`
+          ].join("\n")
+        : "Premium preview is disabled in Settings.";
+    });
+
+    function clearEnrollmentForm(){
+      document.getElementById("enFamily").value = "";
+      document.getElementById("enStudent").value = "";
+      document.getElementById("enStage").value = "new";
+      document.getElementById("enLastContact").value = 3;
+      document.getElementById("enNotes").value = "";
+    }
+
+    // Staffing
+    document.getElementById("stAddBtn").addEventListener("click", () => {
+      const item = {
+        id: uid("st"),
+        teacher: document.getElementById("stTeacher").value.trim(),
+        date: document.getElementById("stDate").value,
+        classes: Number(document.getElementById("stClasses").value || 0),
+        need: document.getElementById("stNeed").value,
+        notes: document.getElementById("stNotes").value.trim(),
+        createdAt: new Date().toISOString()
+      };
+      if(!item.teacher){
+        alert("Please add a teacher or staff name.");
+        return;
+      }
+      state.absences.push(item);
+      selectedAbsenceId = item.id;
+      clearStaffingForm();
+      saveState();
+    });
+
+    document.getElementById("stSeedBtn").addEventListener("click", () => {
+      document.getElementById("stTeacher").value = "Mr Rahman";
+      document.getElementById("stDate").value = todayISO();
+      document.getElementById("stClasses").value = 4;
+      document.getElementById("stNeed").value = "internal";
+      document.getElementById("stNotes").value = "Lower secondary English needs cover tomorrow.";
+    });
+
+    function getSelectedAbsence(){
+      return state.absences.find(i => i.id === selectedAbsenceId) || null;
+    }
+
+    document.getElementById("stPlanBtn").addEventListener("click", () => {
+      const item = getSelectedAbsence();
+      if(!item){
+        alert("Select a coverage item first.");
+        return;
+      }
+      const plan = [
+        `Coverage plan`,
+        ``,
+        `• Confirm ${item.teacher}'s absence timing.`,
+        `• Affected classes: ${item.classes}.`,
+        item.need === "substitute"
+          ? `• Check substitute availability first.`
+          : item.need === "split"
+            ? `• Consider splitting classes only if rooming and supervision allow it.`
+            : `• Start with internal cover options and adjust duties if needed.`,
+        `• Notify office and relevant teachers.`,
+        `• Confirm the plan by end of day.`
+      ].join("\n");
+      document.getElementById("stPlanBox").textContent = plan;
+    });
+
+    document.getElementById("stPromptBtn").addEventListener("click", () => {
+      if(!isPromptMode()) return;
+      const item = getSelectedAbsence();
+      if(!item){
+        alert("Select a coverage item first.");
+        return;
+      }
+      document.getElementById("stPlanBox").textContent = buildPromptPack(
+        `Help build a coverage plan.\nTeacher: ${item.teacher}\nDate: ${item.date}\nClasses: ${item.classes}\nNeed: ${item.need}\nNotes: ${item.notes}`,
+        getTopSops(item.notes + " staff absence coverage"),
+        "Create a practical same-day coverage plan."
+      );
+    });
+
+    document.getElementById("stPremiumBtn").addEventListener("click", () => {
+      if(!isPremiumEnabled()) return;
+      const item = getSelectedAbsence();
+      if(!item){
+        alert("Select a coverage item first.");
+        return;
+      }
+      document.getElementById("stPlanBox").textContent = showPremiumPreview()
+        ? [
+            "Premium staffing preview",
+            "",
+            "Recommended plan",
+            "• Map the most cover-sensitive classes first.",
+            "• Keep specialist teaching where it matters most.",
+            "• Minimize disruption by grouping lower-impact duties.",
+            "",
+            "Leader note",
+            "• This is where the live app could weigh staffing rules and local constraints."
+          ].join("\n")
+        : "Premium preview is disabled in Settings.";
+    });
+
+    function clearStaffingForm(){
+      document.getElementById("stTeacher").value = "";
+      document.getElementById("stDate").value = "";
+      document.getElementById("stClasses").value = 3;
+      document.getElementById("stNeed").value = "substitute";
+      document.getElementById("stNotes").value = "";
+    }
+
+    // Meetings
+    document.getElementById("mtAddBtn").addEventListener("click", () => {
+      const item = {
+        id: uid("mt"),
+        type: document.getElementById("mtType").value,
+        owner: document.getElementById("mtOwner").value.trim() || "Leadership",
+        due: document.getElementById("mtDue").value,
+        priority: document.getElementById("mtPriority").value,
+        text: document.getElementById("mtText").value.trim(),
+        createdAt: new Date().toISOString()
+      };
+      if(!item.text){
+        alert("Please add a topic or action.");
+        return;
+      }
+      state.meetings.push(item);
+      clearMeetingForm();
+      saveState();
+    });
+
+    document.getElementById("mtSeedBtn").addEventListener("click", () => {
+      document.getElementById("mtType").value = "action";
+      document.getElementById("mtOwner").value = "Operations Lead";
+      document.getElementById("mtDue").value = todayISO();
+      document.getElementById("mtPriority").value = "high";
+      document.getElementById("mtText").value = "Confirm teacher cover plan for Thursday and parent communication owner.";
+    });
+
+    function buildMeetingSummary(){
+      const items = state.meetings.slice().reverse().slice(0,6);
+      if(!items.length) return "No meeting items yet.";
+      return [
+        "Weekly summary",
+        "",
+        ...items.map(item => `• ${capitalize(item.type)} — ${item.text} (${item.owner})`)
+      ].join("\n");
+    }
+
+    document.getElementById("mtPlainBtn").addEventListener("click", () => {
+      document.getElementById("mtSummaryBox").textContent = buildMeetingSummary();
+    });
+
+    document.getElementById("mtPromptBtn").addEventListener("click", () => {
+      if(!isPromptMode()) return;
+      const items = state.meetings.slice().reverse().slice(0,8).map(i => `${i.type}: ${i.text} | owner: ${i.owner} | priority: ${i.priority}`);
+      document.getElementById("mtSummaryBox").textContent = buildPromptPack(
+        `Build a leadership meeting brief from these items:\n${items.join("\n")}`,
+        [],
+        "Create a concise weekly leadership summary with follow-ups."
+      );
+    });
+
+    document.getElementById("mtPremiumBtn").addEventListener("click", () => {
+      if(!isPremiumEnabled()) return;
+      document.getElementById("mtSummaryBox").textContent = showPremiumPreview()
+        ? [
+            "Premium brief preview",
+            "",
+            "Highlights",
+            ...state.meetings.slice().reverse().slice(0,5).map(i => `• ${i.text}`),
+            "",
+            "Watch-outs",
+            "• Any overdue actions should be surfaced in the next leadership check-in."
+          ].join("\n")
+        : "Premium preview is disabled in Settings.";
+    });
+
+    function clearMeetingForm(){
+      document.getElementById("mtType").value = "decision";
+      document.getElementById("mtOwner").value = "";
+      document.getElementById("mtDue").value = "";
+      document.getElementById("mtPriority").value = "normal";
+      document.getElementById("mtText").value = "";
+    }
+
+    // Attendance
+    document.getElementById("atAddBtn").addEventListener("click", () => {
+      const item = {
+        id: uid("at"),
+        student: document.getElementById("atStudent").value.trim(),
+        days: Number(document.getElementById("atDays").value || 0),
+        year: document.getElementById("atYear").value.trim(),
+        concern: document.getElementById("atConcern").value,
+        notes: document.getElementById("atNotes").value.trim(),
+        createdAt: new Date().toISOString()
+      };
+      if(!item.student){
+        alert("Please add a student name.");
+        return;
+      }
+      state.attendance.push(item);
+      selectedAttendanceId = item.id;
+      clearAttendanceForm();
+      saveState();
+    });
+
+    document.getElementById("atSeedBtn").addEventListener("click", () => {
+      document.getElementById("atStudent").value = "Yusuf Malik";
+      document.getElementById("atDays").value = 6;
+      document.getElementById("atYear").value = "Year 7";
+      document.getElementById("atConcern").value = "family";
+      document.getElementById("atNotes").value = "Family has been difficult to reach this month and class teachers report lower engagement.";
+    });
+
+    function getSelectedAttendance(){
+      return state.attendance.find(i => i.id === selectedAttendanceId) || null;
+    }
+
+    document.getElementById("atPlanBtn").addEventListener("click", () => {
+      const item = getSelectedAttendance();
+      if(!item){
+        alert("Select an attendance case first.");
+        return;
+      }
+      const risk = getAttendanceRisk(item);
+      document.getElementById("atGuideBox").textContent = [
+        `Support plan`,
+        ``,
+        `• Risk level: ${risk}`,
+        `• Review the attendance pattern and teacher observations.`,
+        `• Contact the family and document the outreach.`,
+        item.concern === "unexplained" || risk === "High"
+          ? `• Consider same-day leadership review if there is any welfare concern.`
+          : `• Set the next support check-in date.`,
+        `• Assign an owner for the case.`
+      ].join("\n");
+    });
+
+    document.getElementById("atPromptBtn").addEventListener("click", () => {
+      if(!isPromptMode()) return;
+      const item = getSelectedAttendance();
+      if(!item){
+        alert("Select an attendance case first.");
+        return;
+      }
+      document.getElementById("atGuideBox").textContent = buildPromptPack(
+        `Prepare attendance support guidance.\nStudent: ${item.student}\nYear: ${item.year}\nDays absent: ${item.days}\nConcern: ${item.concern}\nNotes: ${item.notes}`,
+        getTopSops(item.notes + " attendance"),
+        "Create a calm support plan and family outreach draft."
+      );
+    });
+
+    document.getElementById("atPremiumBtn").addEventListener("click", () => {
+      if(!isPremiumEnabled()) return;
+      const item = getSelectedAttendance();
+      if(!item){
+        alert("Select an attendance case first.");
+        return;
+      }
+      document.getElementById("atGuideBox").textContent = showPremiumPreview()
+        ? buildPremiumPreview(item.notes + " " + item.concern, getTopSops(item.notes + " attendance"), "Attendance summary")
+        : "Premium preview is disabled in Settings.";
+    });
+
+    function clearAttendanceForm(){
+      document.getElementById("atStudent").value = "";
+      document.getElementById("atDays").value = 4;
+      document.getElementById("atYear").value = "";
+      document.getElementById("atConcern").value = "unexplained";
+      document.getElementById("atNotes").value = "";
+    }
+
+    // Board
+    document.getElementById("bkSaveBtn").addEventListener("click", () => {
+      state.board.enrollment = Number(document.getElementById("bkEnrollment").value || 0);
+      state.board.retention = Number(document.getElementById("bkRetention").value || 0);
+      state.board.parentSatisfaction = Number(document.getElementById("bkSatisfaction").value || 0);
+      state.board.cashMonths = Number(document.getElementById("bkCashMonths").value || 0);
+      state.board.notes = document.getElementById("bkNarrativeNotes").value.trim();
+      saveState();
+      alert("Board numbers saved.");
+    });
+
+    document.getElementById("bkSeedBtn").addEventListener("click", () => {
+      document.getElementById("bkNarrativeNotes").value = "Tours are strong this month, parent satisfaction remains healthy, and affordability questions continue to appear in reenrollment conversations.";
+    });
+
+    function fillBoardInputs(){
+      document.getElementById("bkEnrollment").value = state.board.enrollment;
+      document.getElementById("bkRetention").value = state.board.retention;
+      document.getElementById("bkSatisfaction").value = state.board.parentSatisfaction;
+      document.getElementById("bkCashMonths").value = state.board.cashMonths;
+      document.getElementById("bkNarrativeNotes").value = state.board.notes || "";
+    }
+
+    document.getElementById("bkPlainBtn").addEventListener("click", () => {
+      document.getElementById("bkNarrativeBox").textContent = [
+        "Board summary",
+        "",
+        `• Enrollment: ${state.board.enrollment}`,
+        `• Retention: ${state.board.retention}%`,
+        `• Parent satisfaction: ${state.board.parentSatisfaction}%`,
+        `• Cash runway: ${state.board.cashMonths} months`,
+        `• Notes: ${state.board.notes || "No notes added."}`
+      ].join("\n");
+    });
+
+    document.getElementById("bkPromptBtn").addEventListener("click", () => {
+      if(!isPromptMode()) return;
+      document.getElementById("bkNarrativeBox").textContent = buildPromptPack(
+        `Write a board update.\nEnrollment: ${state.board.enrollment}\nRetention: ${state.board.retention}%\nParent satisfaction: ${state.board.parentSatisfaction}%\nCash runway: ${state.board.cashMonths} months\nNotes: ${state.board.notes}`,
+        [],
+        "Create a concise board memo with headline, strengths, and watch-outs."
+      );
+    });
+
+    document.getElementById("bkPremiumBtn").addEventListener("click", () => {
+      if(!isPremiumEnabled()) return;
+      document.getElementById("bkNarrativeBox").textContent = showPremiumPreview()
+        ? [
+            "Premium memo preview",
+            "",
+            `This period shows ${state.board.enrollment} students enrolled, retention at ${state.board.retention}%, and parent satisfaction at ${state.board.parentSatisfaction}%.`,
+            `Cash runway is currently ${state.board.cashMonths} months.`,
+            "",
+            "Leadership readout",
+            state.board.notes || "No board notes entered."
+          ].join("\n")
+        : "Premium preview is disabled in Settings.";
+    });
+
+    // Settings actions
+    document.getElementById("setSaveBtn").addEventListener("click", () => {
+      state.settings.schoolName = document.getElementById("setSchool").value.trim() || "Empathy School";
+      state.settings.aiMode = document.getElementById("setMode").value;
+      state.settings.provider = document.getElementById("setProvider").value;
+      state.settings.model = document.getElementById("setModel").value.trim() || "gpt-4o-mini";
+      state.settings.baseUrl = document.getElementById("setBase").value.trim();
+      state.settings.apiKey = document.getElementById("setApiKey").value.trim();
+      state.settings.previewPremium = document.getElementById("setPreviewPremium").checked;
+      saveState();
+      alert("Settings saved.");
+    });
+
+    document.getElementById("setLoadDefaultsBtn").addEventListener("click", () => {
+      const settings = deepClone(defaultState.settings);
+      state.settings = settings;
+      saveState();
+      alert("Default settings restored.");
+    });
+
+    function resetAllData(){
+      if(confirm("Reset all demo data and settings in this browser?")){
+        state = deepClone(defaultState);
+        selectedParentId = state.parentComms[0]?.id || null;
+        selectedIncidentId = state.incidents[0]?.id || null;
+        selectedLeadId = state.leads[0]?.id || null;
+        selectedAbsenceId = state.absences[0]?.id || null;
+        selectedAttendanceId = state.attendance[0]?.id || null;
+        saveState();
+        fillBoardInputs();
+        document.getElementById("ldGuidance").textContent = "No question yet. Start with a search.";
+        document.getElementById("ldPrompt").textContent = "Prompt mode is not active yet.";
+        document.getElementById("ldMatches").innerHTML = "";
+        document.getElementById("pcDraftBox").textContent = "Select a parent message first.";
+        document.getElementById("incGuideBox").textContent = "Select an incident first.";
+        document.getElementById("enFollowBox").textContent = "Select a family first.";
+        document.getElementById("stPlanBox").textContent = "Select a coverage item first.";
+        document.getElementById("mtSummaryBox").textContent = "No summary yet.";
+        document.getElementById("atGuideBox").textContent = "Select a case first.";
+        document.getElementById("bkNarrativeBox").textContent = "No board narrative yet.";
+        alert("Demo reset.");
+      }
+    }
+
+    document.getElementById("settingsResetBtn").addEventListener("click", resetAllData);
+    document.getElementById("resetViewDataBtn").addEventListener("click", resetAllData);
+
+    function exportData(){
+      const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "empathy-leadership-demo-data.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("exportBtn").addEventListener("click", exportData);
+    document.getElementById("settingsExportBtn").addEventListener("click", exportData);
+    document.getElementById("settingsImportHintBtn").addEventListener("click", () => {
+      alert("Use the Import data button at the top right of the page.");
+    });
+
+    document.getElementById("importFile").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if(!file) return;
+      try{
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        state = mergeDefaults(parsed);
+        selectedParentId = state.parentComms[0]?.id || null;
+        selectedIncidentId = state.incidents[0]?.id || null;
+        selectedLeadId = state.leads[0]?.id || null;
+        selectedAbsenceId = state.absences[0]?.id || null;
+        selectedAttendanceId = state.attendance[0]?.id || null;
+        saveState();
+        fillBoardInputs();
+        alert("Data imported.");
+      }catch(err){
+        alert("Could not import that file.");
+      }finally{
+        e.target.value = "";
+      }
+    });
+
+    // quick jumps
+    document.querySelectorAll("[data-jump]").forEach(btn => btn.addEventListener("click", () => setView(btn.dataset.jump)));
+
+    // settings fill on init
+    fillBoardInputs();
+    document.getElementById("stDate").value = todayISO();
+
+    // defaults
+    renderAll();
+
+    // meeting boxes, default guidance
+    document.getElementById("mtSummaryBox").textContent = buildMeetingSummary();
+
+    // keep board inputs in sync after state saves
+    const originalSaveState = saveState;
+    saveState = function(){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+      fillBoardInputs();
+    };
+    renderAll();
+  </script>
+</body>
+</html>
